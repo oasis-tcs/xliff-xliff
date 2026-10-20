@@ -9,18 +9,17 @@
 
   <para>Identifies the system agent that performed a specific localization task, for example an MT
     engine that automatically translated the content of a given <olink
-      targetdoc="../../elements/provenance/change.xml" targetptr="change"
-    >
-      <code>&lt;change&gt;</code>
+      targetdoc="../elements/provenance/change.xml" targetptr="change">
+      <code>&lt;change></code>
     </olink>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <olink targetdoc="../../elements/provenance/change.xml"
-      targetptr="change">
-      <code>&lt;change&gt;</code>
+  <para><emphasis>Used in:</emphasis>
+    <olink targetdoc="../elements/provenance/change.xml" targetptr="change">
+      <code>&lt;change></code>
     </olink>.</para>
 
   <para>

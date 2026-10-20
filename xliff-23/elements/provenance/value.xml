@@ -19,6 +19,7 @@
         <emphasis>Attributes:</emphasis>
     </para>
     <simplelist>
-        <member>- None</member>
+        <member>- <olink targetdoc="../../attributes/provenance/appliesTo.xml" targetptr="provenance_appliesTo">appliesTo</olink>, REQUIRED</member>
+        <member>- <olink targetdoc="../../attributes/provenance/ref.xml" targetptr="provenance_ref">ref</olink>, OPTIONAL</member>        
     </simplelist>
 </section>

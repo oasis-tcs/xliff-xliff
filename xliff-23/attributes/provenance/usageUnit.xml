@@ -8,25 +8,23 @@
   <title>usageUnit</title>
 
   <para>Describes the unit used to express the cost or size information recorded by a <olink
-      targetdoc="../../elements/provenance/usage.xml" targetptr="usage"
-    >
+      targetdoc="../../elements/provenance/usage.xml" targetptr="usage">
       <code>&lt;usage&gt;</code>
     </olink> element.</para>
 
-  <para><emphasis>Value description:</emphasis> One of the following values: <code>word</code>, <code>
-    character</code>, <code>token</code>, or a user-defined value composed of a prefix and a
-    sub-value separated by a character <code>:</code> (U+003A).</para>
+  <para><emphasis>Value description:</emphasis> One of the following values: <code>word</code>,
+      <code> character</code>, <code>token</code>, or a user-defined value composed of a prefix and
+    a sub-value separated by a character <code>:</code> (U+003A).</para>
 
   <para>The prefix is a string uniquely identifying a collection of sub-values for a specific
-    authority. The sub-value is any string value defined by the authority. The prefix <code>xlf</code>
-    is reserved.</para>
+    authority. The sub-value is any string value defined by the authority. The prefix
+      <code>xlf</code> is reserved.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <olink targetdoc="../../elements/provenance/usage.xml"
-      targetptr="usage">
-      <code>&lt;usage&gt;</code>
-    </olink>. REQUIRED.</para>
+  <para><emphasis>Used in:</emphasis>
+    <olink targetdoc="../../elements/provenance/usage.xml" targetptr="usage"
+        ><code>&lt;usage&gt;</code></olink>. REQUIRED.</para>
 
   <para>
     <emphasis>Example:</emphasis>

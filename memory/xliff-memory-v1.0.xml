@@ -1,6 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" "docbook/docbookx.dtd">
-<article lang="en-US" status="Committee Note Draft 01">
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="stylesheets/oasis-note-html-offline.xsl"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" "docbook/docbookx.dtd" [
+
+<!ENTITY % xinclude SYSTEM "docbook/xinclude.mod">
+%xinclude;
+
+<!ENTITY version "1.0">
+<!ENTITY name "xliff-tm">
+<!ENTITY stage "cnd01">
+<!ENTITY standard "Committee Note Draft 01">
+<!ENTITY pubdate "8 July 2026">
+<!ENTITY pubyear "2026">
+
+]>
+
+<article status="Committee Note Draft 01" lang="en-US">
   <articleinfo>
     <title>XLIFF Translation Memory Version 1.0</title>
 
@@ -92,8 +106,8 @@
 
     <abstract>
       <para>This Committee Note describes an XLIFF-native approach for the representation and
-        exchange of translation memory data, using plain XLIFF <code>&lt;file></code>,
-        <code>&lt;unit></code>, and <code>&lt;segment></code> elements as the translation
+        exchange of translation memory data, using plain XLIFF <code>&lt;file&gt;</code>,
+        <code>&lt;unit&gt;</code>, and <code>&lt;segment&gt;</code> elements as the translation
         memory store itself, in place of the Translation Memory eXchange (TMX) format. The
         approach preserves the structure and semantics of XLIFF content, including bilingual
         text, inline elements, segmentation, and associated metadata, without the information
@@ -133,12 +147,12 @@
     Memory eXchange (TMX) format.</para>
 
   <para>Rather than defining a new container or converting bilingual content into a separate
-    TM-specific format, this document recommends that XLIFF <code>&lt;file></code>,
-    <code>&lt;unit></code>, and <code>&lt;segment></code> elements be used directly to hold
+    TM-specific format, this document recommends that XLIFF <code>&lt;file&gt;</code>,
+    <code>&lt;unit&gt;</code>, and <code>&lt;segment&gt;</code> elements be used directly to hold
     translation units for later reuse. This preserves the full XLIFF inline element model,
     avoiding the loss of information that results from converting XLIFF inline markup to and
     from the TMX inline tag model, and preserves the structural order of content, which TMX's
-    flat, unordered list of <code>&lt;tu></code> elements does not represent.</para>
+    flat, unordered list of <code>&lt;tu&gt;</code> elements does not represent.</para>
 
   <para>This document also describes how the XLIFF Provenance module, under development for
     XLIFF 2.3, can be used to record and later query information about the origin of stored
@@ -164,14 +178,14 @@
         <varlistentry>
           <term>Unit [XLIFF-2.3-part2]</term>
           <listitem>
-            <para>"A <code>&lt;unit></code> MAY contain both source and target content,
+            <para>"A <code>&lt;unit&gt;</code> MAY contain both source and target content,
               allowing bilingual data to be stored."</para>
           </listitem>
         </varlistentry>
         <varlistentry>
           <term>Segment [XLIFF-2.3-part2]</term>
           <listitem>
-            <para>The <code>&lt;segment></code> element, used to represent the smallest unit
+            <para>The <code>&lt;segment&gt;</code> element, used to represent the smallest unit
               of translatable content addressed for translation, review, or other
               processing.</para>
           </listitem>
@@ -204,8 +218,8 @@
           <term>Translation memory entry</term>
           <listitem>
             <para>A single stored source/target pair available for reuse, represented in this
-              document as an XLIFF <code>&lt;unit></code> (or, where segmented,
-              <code>&lt;segment></code>).</para>
+              document as an XLIFF <code>&lt;unit&gt;</code> (or, where segmented,
+              <code>&lt;segment&gt;</code>).</para>
           </listitem>
         </varlistentry>
         <varlistentry>
@@ -243,7 +257,7 @@
     <title>Typographical Conventions</title>
 
     <para>XML element names are shown enclosed in angle brackets, for example
-      <code>&lt;unit></code>. XML attribute names are shown in fixed-width type without
+      <code>&lt;unit&gt;</code>. XML attribute names are shown in fixed-width type without
       brackets, for example <code>id</code>. XML namespace prefixes used in examples
       (<code>xlf:</code>, <code>mtc:</code>, <code>pvn:</code>) follow the conventions
       established in [XLIFF-2.3-part2] and the XLIFF 2.3 Provenance module. Example XML is shown
@@ -276,47 +290,47 @@
     <title>Limitations of TMX-Based Exchange</title>
 
     <para>TMX and XLIFF do not share an inline content model. TMX represents inline markup with
-      a small, generic set of placeholder elements (<code>&lt;bpt></code>,
-      <code>&lt;ept></code>, <code>&lt;it></code>, <code>&lt;ph></code>,
-      <code>&lt;hi></code>) that carry no structural relationship to the original markup
+      a small, generic set of placeholder elements (<code>&lt;bpt&gt;</code>,
+      <code>&lt;ept&gt;</code>, <code>&lt;it&gt;</code>, <code>&lt;ph&gt;</code>,
+      <code>&lt;hi&gt;</code>) that carry no structural relationship to the original markup
       beyond matched pairing and free-form type/i attributes. XLIFF represents inline content
-      with a richer, self-describing model (<code>&lt;pc></code>, <code>&lt;sc></code>,
-      <code>&lt;ec></code>, <code>&lt;ph></code>, <code>&lt;mrk></code>,
-      <code>&lt;sm></code>/<code>&lt;em></code>, backed by
-      <code>&lt;originalData></code>). Converting XLIFF inline content into TMX inline
+      with a richer, self-describing model (<code>&lt;pc&gt;</code>, <code>&lt;sc&gt;</code>,
+      <code>&lt;ec&gt;</code>, <code>&lt;ph&gt;</code>, <code>&lt;mrk&gt;</code>,
+      <code>&lt;sm&gt;</code>/<code>&lt;em&gt;</code>, backed by
+      <code>&lt;originalData&gt;</code>). Converting XLIFF inline content into TMX inline
       content, and back again, is a lossy, implementation-specific mapping. There is no
       guarantee that a round trip through TMX preserves the original XLIFF markup, and in
       practice it frequently does not.</para>
 
     <para>TMX is defined by a Document Type Definition (DTD), not an XML Schema, and a TMX
       document is a self-contained top-level document with its own DOCTYPE. A TMX
-      <code>&lt;tu></code> cannot be embedded inside an XLIFF document, and an XLIFF
-      <code>&lt;unit></code> cannot be embedded inside a TMX document. The two formats can
+      <code>&lt;tu&gt;</code> cannot be embedded inside an XLIFF document, and an XLIFF
+      <code>&lt;unit&gt;</code> cannot be embedded inside a TMX document. The two formats can
       only be related to each other through external conversion, never through direct inclusion.
       This also means TMX content cannot participate in XLIFF's own extension and modularization
       mechanisms, such as the Translation Candidates module (<code>mtc:matches</code>, see
       [XLIFF-2.3-part2]), which is designed to hold XLIFF-native
-      <code>&lt;source></code>/<code>&lt;target></code> pairs as leveraging matches inside
+      <code>&lt;source&gt;</code>/<code>&lt;target&gt;</code> pairs as leveraging matches inside
       a unit.</para>
 
-    <para>Finally, a TMX file is a flat, unordered collection of <code>&lt;tu></code>
+    <para>Finally, a TMX file is a flat, unordered collection of <code>&lt;tu&gt;</code>
       elements. TMX defines no relationship between one translation unit and the next; any
       notion of document order, or of which segments originally appeared near each other, is
-      lost once content is exported to TMX (short of ad hoc use of <code>&lt;prop></code> or
-      <code>&lt;note></code> elements to reconstruct it). XLIFF does not have this
-      limitation: an XLIFF document is structured as <code>&lt;file></code> containing one or
-      more <code>&lt;unit></code> elements, each containing one or more
-      <code>&lt;segment></code> elements, and that hierarchy is preserved in document order.
+      lost once content is exported to TMX (short of ad hoc use of <code>&lt;prop&gt;</code> or
+      <code>&lt;note&gt;</code> elements to reconstruct it). XLIFF does not have this
+      limitation: an XLIFF document is structured as <code>&lt;file&gt;</code> containing one or
+      more <code>&lt;unit&gt;</code> elements, each containing one or more
+      <code>&lt;segment&gt;</code> elements, and that hierarchy is preserved in document order.
       Two segments that are adjacent in an XLIFF file are known to be adjacent in the source
       content, which is valuable context for TM leveraging, concordance search, and quality
       review that a flat TMX export cannot provide. This is the same context that CAT tools rely
       on to identify an in-context exact match (ICE), sometimes marketed as a "101% match": a
       100% text match that also occurred in the same position, in the same source document, as
       the segment currently being translated. Because TMX carries no structural relationship
-      between one <code>&lt;tu></code> and the next, tools that offer ICE matching against TMX
+      between one <code>&lt;tu&gt;</code> and the next, tools that offer ICE matching against TMX
       data have to reconstruct that adjacency after the fact, typically through vendor-specific
-      heuristics or ad hoc <code>&lt;prop></code> conventions. Because the XLIFF-native store
-      described in this document preserves both the enclosing <code>&lt;file></code> and
+      heuristics or ad hoc <code>&lt;prop&gt;</code> conventions. Because the XLIFF-native store
+      described in this document preserves both the enclosing <code>&lt;file&gt;</code> and
       document order directly, as described in <link linkend="structuralOrder">Structural Order and Segment Context</link>, identifying an
       in-context exact match is a native capability of the store rather than a heuristic
       reconstruction.</para>
@@ -346,8 +360,8 @@
     <itemizedlist>
       <listitem>
         <para><emphasis role="bold">No conversion.</emphasis> A TM entry is an XLIFF
-          <code>&lt;unit></code> containing one or more <code>&lt;segment></code>
-          elements with <code>&lt;source></code> and <code>&lt;target></code> content,
+          <code>&lt;unit&gt;</code> containing one or more <code>&lt;segment&gt;</code>
+          elements with <code>&lt;source&gt;</code> and <code>&lt;target&gt;</code> content,
           exactly as produced by any XLIFF-conformant extraction, translation, or review tool.
           Storing that content as translation memory requires no transformation of inline
           markup, and retrieving it for reuse in another XLIFF document requires no
@@ -355,22 +369,22 @@
       </listitem>
       <listitem>
         <para><emphasis role="bold">Full inline fidelity.</emphasis> Because TM entries remain
-          XLIFF <code>&lt;unit></code> elements, they retain the full XLIFF inline element
-          model (<code>&lt;pc></code>, <code>&lt;sc></code>/<code>&lt;ec></code>,
-          <code>&lt;ph></code>, <code>&lt;mrk></code>,
-          <code>&lt;sm></code>/<code>&lt;em></code>) together with any associated
-          <code>&lt;originalData></code>, instead of being reduced to the smaller TMX inline
+          XLIFF <code>&lt;unit&gt;</code> elements, they retain the full XLIFF inline element
+          model (<code>&lt;pc&gt;</code>, <code>&lt;sc&gt;</code>/<code>&lt;ec&gt;</code>,
+          <code>&lt;ph&gt;</code>, <code>&lt;mrk&gt;</code>,
+          <code>&lt;sm&gt;</code>/<code>&lt;em&gt;</code>) together with any associated
+          <code>&lt;originalData&gt;</code>, instead of being reduced to the smaller TMX inline
           tag set.</para>
       </listitem>
       <listitem>
         <para><emphasis role="bold">Preserved order.</emphasis> Units and segments remain in
           the document order in which they were extracted, inside their originating
-          <code>&lt;file></code> (and, where used, <code>&lt;group></code>). See <link linkend="structuralOrder">Structural Order and Segment            Context</link>.</para>
+          <code>&lt;file&gt;</code> (and, where used, <code>&lt;group&gt;</code>). See <link linkend="structuralOrder">Structural Order and Segment            Context</link>.</para>
       </listitem>
       <listitem>
         <para><emphasis role="bold">Extensibility through existing modules.</emphasis> Any
-          XLIFF module that can annotate a <code>&lt;file></code>, <code>&lt;unit></code>,
-          or <code>&lt;segment></code> in a normal XLIFF document, such as metadata, notes,
+          XLIFF module that can annotate a <code>&lt;file&gt;</code>, <code>&lt;unit&gt;</code>,
+          or <code>&lt;segment&gt;</code> in a normal XLIFF document, such as metadata, notes,
           size and length restriction, the Provenance module described in <link linkend="provenanceMetadata">Provenance Metadata for            Translation Memory Entries</link>, or the Glossary module described in <link linkend="glossaryTerminology">Glossary Terminology on            Harvested Units</link>, applies equally when that document is used as a TM store.
           No parallel metadata model is required.</para>
       </listitem>
@@ -380,28 +394,28 @@
   <section id="entryGranularity">
     <title>Entry Granularity and Segment Integrity</title>
 
-    <para>The reusable translation memory entry is the <code>&lt;unit></code>. A unit's
+    <para>The reusable translation memory entry is the <code>&lt;unit&gt;</code>. A unit's
       reusable content is its complete source and its complete target, and it is the unit, not
       any individual segment, that a consumer stores, matches against, and reuses. A single
-      <code>&lt;unit></code> may be divided into more than one <code>&lt;segment></code>,
+      <code>&lt;unit&gt;</code> may be divided into more than one <code>&lt;segment&gt;</code>,
       but that division is a subdivision of the entry for translation and display, not a set of
-      independent entries. The enclosing <code>&lt;group></code> and <code>&lt;file></code>
+      independent entries. The enclosing <code>&lt;group&gt;</code> and <code>&lt;file&gt;</code>
       are retained as context and as carriers of metadata and provenance, as described in <link linkend="structuralOrder">Structural Order and Segment        Context</link> and <link linkend="provenanceMetadata">Provenance Metadata for Translation Memory        Entries</link>.</para>
 
     <para>To obtain the source and target content of a unit, a consumer reassembles the unit's
-      <code>&lt;segment></code> and <code>&lt;ignorable></code> children: the source is the
-      concatenation of their <code>&lt;source></code> content in document order, and the
-      target is the concatenation of their <code>&lt;target></code> content in the order
-      defined below. Within each <code>&lt;segment></code>, the <code>&lt;target></code> is
-      the translation of that same segment's <code>&lt;source></code>; this per-segment
-      pairing is established by their common parent <code>&lt;segment></code> element, and a
+      <code>&lt;segment&gt;</code> and <code>&lt;ignorable&gt;</code> children: the source is the
+      concatenation of their <code>&lt;source&gt;</code> content in document order, and the
+      target is the concatenation of their <code>&lt;target&gt;</code> content in the order
+      defined below. Within each <code>&lt;segment&gt;</code>, the <code>&lt;target&gt;</code> is
+      the translation of that same segment's <code>&lt;source&gt;</code>; this per-segment
+      pairing is established by their common parent <code>&lt;segment&gt;</code> element, and a
       tool preserves it when reassembling a unit rather than pairing source and target
       content by position.</para>
 
-    <para>XLIFF Core defines an <code>order</code> attribute on <code>&lt;target></code>
+    <para>XLIFF Core defines an <code>order</code> attribute on <code>&lt;target&gt;</code>
       that gives the position of a segment's target when the targets of a unit are composed into
       the unit's complete target content [XLIFF-2.3-part2]. When <code>order</code> is absent, a
-      target composes in the position of its sibling <code>&lt;source></code>; when it is
+      target composes in the position of its sibling <code>&lt;source&gt;</code>; when it is
       present, the target is placed elsewhere in the composed output, which lets a translator
       reorder content that the target language requires in a different sequence than the source.
       A harvester preserves the <code>order</code> attribute on any unit it stores, and a
@@ -410,16 +424,16 @@
       composition only: it is not used to pair a source with a different segment's
       target.</para>
 
-    <programlisting format="linespecific">&lt;unit id="tm-0501">
-  &lt;segment>
-    &lt;source>Insert the card.&lt;/source>
-    &lt;target order="2">Introduzca su PIN.&lt;/target>
-  &lt;/segment>
-  &lt;segment>
-    &lt;source>Then enter your PIN.&lt;/source>
-    &lt;target order="1">Primero, inserte la tarjeta.&lt;/target>
-  &lt;/segment>
-&lt;/unit></programlisting>
+    <programlisting format="linespecific">&lt;unit id="tm-0501"&gt;
+  &lt;segment&gt;
+    &lt;source&gt;Insert the card.&lt;/source&gt;
+    &lt;target order="2"&gt;Introduzca su PIN.&lt;/target&gt;
+  &lt;/segment&gt;
+  &lt;segment&gt;
+    &lt;source&gt;Then enter your PIN.&lt;/source&gt;
+    &lt;target order="1"&gt;Primero, inserte la tarjeta.&lt;/target&gt;
+  &lt;/segment&gt;
+&lt;/unit&gt;</programlisting>
 
     <para>In this illustrative unit the translator has reversed the two sentences: the unit's
       composed target reads "Primero, inserte la tarjeta. Introduzca su PIN." even though its
@@ -427,12 +441,12 @@
       still intact: the first segment's target, "Introduzca su PIN.", is the translation of its
       own source, "Insert the card." A tool that reassembled the unit by pairing source and
       target content positionally would produce a corrupted entry; a tool that respects
-      <code>&lt;segment></code> membership and honors <code>order</code> reconstructs the unit
+      <code>&lt;segment&gt;</code> membership and honors <code>order</code> reconstructs the unit
       correctly.</para>
 
     <para>Segmentation itself is not a fixed property of stored content. The
       <code>canResegment</code> attribute defaults to <code>yes</code>, and a unit's
-      <code>&lt;segment></code> and <code>&lt;ignorable></code> children reassemble, as
+      <code>&lt;segment&gt;</code> and <code>&lt;ignorable&gt;</code> children reassemble, as
       described above, into the complete source and target content of the unit. The way a unit is
       divided into segments is therefore a reversible view over stable unit content rather than a
       characteristic a consumer must be told about in advance: a consumer can reassemble a unit
@@ -448,12 +462,12 @@
     <para>A translation memory store, as described in this document, is not authored directly.
       It is populated by harvesting completed translation work out of ordinary XLIFF documents
       produced by an extraction, translation, and review process, and copying the resulting
-      <code>&lt;unit></code> and <code>&lt;segment></code> elements, unchanged, into the
+      <code>&lt;unit&gt;</code> and <code>&lt;segment&gt;</code> elements, unchanged, into the
       store.</para>
 
-    <para>Because the reusable entry is the <code>&lt;unit></code>, as described in <link linkend="entryGranularity">Entry Granularity and Segment        Integrity</link>, harvesting operates on whole units. By default, a
-      <code>&lt;unit></code> is harvested into a translation memory store only when
-      every one of its <code>&lt;segment></code> elements carries a <code>state</code>
+    <para>Because the reusable entry is the <code>&lt;unit&gt;</code>, as described in <link linkend="entryGranularity">Entry Granularity and Segment        Integrity</link>, harvesting operates on whole units. By default, a
+      <code>&lt;unit&gt;</code> is harvested into a translation memory store only when
+      every one of its <code>&lt;segment&gt;</code> elements carries a <code>state</code>
       attribute [XLIFF-2.3-part2] set to <code>final</code>. The <code>initial</code>,
       <code>translated</code>, and <code>reviewed</code> values of <code>state</code> represent
       work still in progress; storing a unit in which any segment is in one of those states as
@@ -467,8 +481,8 @@
     <para>Because the same project file may be harvested more than once, for example after a
       partial re-export, an implementation typically derives a stable identifier for each harvested
       entry from values that do not change between harvests, such as the enclosing
-      <code>&lt;file></code> <code>id</code> (or <code>original</code> attribute) and the
-      <code>&lt;unit></code> <code>id</code>. Deriving entry identifiers this way keeps
+      <code>&lt;file&gt;</code> <code>id</code> (or <code>original</code> attribute) and the
+      <code>&lt;unit&gt;</code> <code>id</code>. Deriving entry identifiers this way keeps
       harvesting idempotent: re-harvesting an unchanged file does not create duplicate entries in
       the store.</para>
 
@@ -484,12 +498,12 @@
     <title>Structural Order and Segment Context</title>
 
     <para>TMX represents a translation memory as a flat, unordered collection of
-      <code>&lt;tu></code> elements. TMX defines no relationship between one translation
-      unit and any other; the position of a <code>&lt;tu></code> in a TMX file carries no
+      <code>&lt;tu&gt;</code> elements. TMX defines no relationship between one translation
+      unit and any other; the position of a <code>&lt;tu&gt;</code> in a TMX file carries no
       meaning.</para>
 
-    <para>An XLIFF document used as a TM store retains the <code>&lt;file></code> >
-      <code>&lt;unit></code> > <code>&lt;segment></code> hierarchy defined by XLIFF
+    <para>An XLIFF document used as a TM store retains the <code>&lt;file&gt;</code> &gt;
+      <code>&lt;unit&gt;</code> &gt; <code>&lt;segment&gt;</code> hierarchy defined by XLIFF
       Core. This hierarchy carries information that a flat TU list cannot:</para>
 
     <itemizedlist>
@@ -501,14 +515,14 @@
       </listitem>
       <listitem>
         <para><emphasis role="bold">Provenance of the source document</emphasis> is preserved.
-          The enclosing <code>&lt;file></code> retains attributes such as
-          <code>original</code>, and can carry <code>&lt;file></code>-level metadata, so
-          that every stored <code>&lt;unit></code> remains traceable to the document it came
+          The enclosing <code>&lt;file&gt;</code> retains attributes such as
+          <code>original</code>, and can carry <code>&lt;file&gt;</code>-level metadata, so
+          that every stored <code>&lt;unit&gt;</code> remains traceable to the document it came
           from.</para>
       </listitem>
       <listitem>
         <para><emphasis role="bold">Grouping</emphasis> is preserved. Where the source content
-          used <code>&lt;group></code> to represent structural divisions (chapters, UI
+          used <code>&lt;group&gt;</code> to represent structural divisions (chapters, UI
           screens, table rows, and so on), those divisions remain available to a TM consumer,
           instead of being discarded at export time.</para>
       </listitem>
@@ -516,17 +530,17 @@
 
     <para>Combining the last two properties lets a TM consumer recover an <emphasis>in-context
       exact match</emphasis>: a 100% text match whose neighboring segments and originating
-      document, identified by the enclosing <code>&lt;file></code> element's
+      document, identified by the enclosing <code>&lt;file&gt;</code> element's
       <code>original</code> attribute, also match the segment currently being translated. Tools
       commonly treat such a match as more reliable than an exact match recovered from an
       unrelated document or context, and can apply it without requiring human review. A flat TMX
       export, lacking both an equivalent to <code>original</code> and any notion of adjacency,
-      cannot make this distinction without falling back to ad hoc <code>&lt;prop></code>
+      cannot make this distinction without falling back to ad hoc <code>&lt;prop&gt;</code>
       conventions.</para>
 
     <para>A translation memory consumer that only needs unordered TU-style lookup can still
-      treat every <code>&lt;segment></code> in every <code>&lt;unit></code> of every
-      <code>&lt;file></code> as an independent entry, exactly as it would treat entries in a
+      treat every <code>&lt;segment&gt;</code> in every <code>&lt;unit&gt;</code> of every
+      <code>&lt;file&gt;</code> as an independent entry, exactly as it would treat entries in a
       TMX file. The XLIFF-based representation is a strict superset of that capability: it does
       not require order and context to be used, but it does not discard them either.</para>
   </section>
@@ -538,23 +552,23 @@
       about the origin of a given entry: who or what produced or last modified it, when, using
       what tool, and why. TMX addresses this only partially, through the
       <code>creationid</code>, <code>creationdate</code>, <code>changeid</code>,
-      <code>changedate</code>, and <code>&lt;prop></code>/<code>&lt;note></code>
-      mechanisms defined for <code>&lt;tu></code> and <code>&lt;tuv></code>.</para>
+      <code>changedate</code>, and <code>&lt;prop&gt;</code>/<code>&lt;note&gt;</code>
+      mechanisms defined for <code>&lt;tu&gt;</code> and <code>&lt;tuv&gt;</code>.</para>
 
     <para>The XLIFF 2.3 Provenance module (<code>pvn:</code>, under development by the OASIS
       XLIFF TC, see the <code>xliff-23</code> provenance module in this repository) is designed
       to record equivalent, and richer, information directly on XLIFF Core elements, using the
-      <code>&lt;pvn:provenance></code> and <code>&lt;pvn:change></code> elements and
+      <code>&lt;pvn:provenance&gt;</code> and <code>&lt;pvn:change&gt;</code> elements and
       attributes such as <code>agent</code>, <code>person</code>, <code>organization</code>,
       <code>tool</code>, <code>timestamp</code>, <code>appliesTo</code>, and
       <code>intent</code>. Because a TM entry stored as described in this document is an
-      ordinary XLIFF <code>&lt;unit></code>, it can carry <code>&lt;pvn:provenance></code>
+      ordinary XLIFF <code>&lt;unit&gt;</code>, it can carry <code>&lt;pvn:provenance&gt;</code>
       metadata exactly as any other XLIFF unit can.</para>
 
     <para>Provenance is particularly important for entries populated through the harvesting
       process described in <link linkend="harvesting">Harvesting        Translation Memory Entries</link>. Because a store accumulates entries across many
       separate harvest events, drawn from unrelated projects and completed at different times,
-      the <code>&lt;pvn:provenance></code> and <code>&lt;pvn:change></code> elements are
+      the <code>&lt;pvn:provenance&gt;</code> and <code>&lt;pvn:change&gt;</code> elements are
       the mechanism by which a stored entry remains traceable back to the project, job, or
       process that produced it and the date it was harvested, once it is no longer possible to
       infer that origin from the entry's position in the store alone.</para>
@@ -564,48 +578,48 @@
       by a specific organization, to exclude machine-translated entries that were never
       reviewed by a person, or to filter by the date a translation was performed. Since
       provenance metadata is expressed using XLIFF elements and attributes rather than
-      free-text <code>&lt;prop></code> values, as TMX requires, it can be validated and
+      free-text <code>&lt;prop&gt;</code> values, as TMX requires, it can be validated and
       queried using standard XML tooling.</para>
 
     <para>A segment is frequently the product of more than one processing step, for example an
       initial machine translation, one or more revisions, and a final human verification, and
-      <code>&lt;pvn:provenance></code> can hold that entire chain as successive
-      <code>&lt;pvn:change></code> elements, not only the most recent one. When an XLIFF
+      <code>&lt;pvn:provenance&gt;</code> can hold that entire chain as successive
+      <code>&lt;pvn:change&gt;</code> elements, not only the most recent one. When an XLIFF
       document is harvested into a TM store, as described in <link linkend="harvesting">Harvesting Translation Memory Entries</link>, the harvesting
-      agent preserves the complete <code>&lt;pvn:provenance></code> element associated
+      agent preserves the complete <code>&lt;pvn:provenance&gt;</code> element associated
       with the harvested unit or segment, rather than collapsing it to a summary of the current
       state. Preserving the full chain lets a TM consumer evaluate the lineage of a translation:
       for example, a consumer can filter a search to entries whose chain includes a
-      <code>&lt;pvn:change></code> with a <code>person</code> attribute, to prefer or require
+      <code>&lt;pvn:change&gt;</code> with a <code>person</code> attribute, to prefer or require
       translations that received human review at some point, even if the most recent change in
       the chain was machine-generated.</para>
 
     <para>The following excerpt shows a segment that went through exactly such a chain: a first
       pass by a machine translation agent, recorded together with the token cost of producing it
-      using the <code>&lt;pvn:usage></code> element, followed by a human revision recorded
+      using the <code>&lt;pvn:usage&gt;</code> element, followed by a human revision recorded
       with an explanatory <code>intent</code>:</para>
 
-    <programlisting format="linespecific">&lt;unit id="tm-0098" xmlns:pvn="urn:oasis:names:tc:xliff:pvn:2.3">
-  &lt;pvn:provenance>
-    &lt;pvn:change agent="Acme MT" appliesTo="target" timestamp="2026-07-10T10:00:00.000Z">
-      &lt;pvn:usage usageUnit="token">24&lt;/pvn:usage>
-      &lt;pvn:value>Su certificado anual de impuestos ya está listo para descargar.&lt;/pvn:value>
-    &lt;/pvn:change>
+    <programlisting format="linespecific">&lt;unit id="tm-0098" xmlns:pvn="urn:oasis:names:tc:xliff:pvn:2.3"&gt;
+  &lt;pvn:provenance&gt;
+    &lt;pvn:change agent="Acme MT" appliesTo="target" timestamp="2026-07-10T10:00:00.000Z"&gt;
+      &lt;pvn:usage usageUnit="token"&gt;24&lt;/pvn:usage&gt;
+      &lt;pvn:value&gt;Su certificado anual de impuestos ya está listo para descargar.&lt;/pvn:value&gt;
+    &lt;/pvn:change&gt;
     &lt;pvn:change person="Reviewer A" tool="Example CAT Tool" appliesTo="target"
       timestamp="2026-07-10T10:15:00.000Z"
-      intent="Changed 'listo' to 'disponible' to match corporate terminology.">
-      &lt;pvn:value>Su certificado anual de impuestos ya está disponible para descargar.&lt;/pvn:value>
-    &lt;/pvn:change>
-  &lt;/pvn:provenance>
-  &lt;segment>
-    &lt;source>Your annual tax certificate is now available for download.&lt;/source>
-    &lt;target>Su certificado anual de impuestos ya está disponible para descargar.&lt;/target>
-  &lt;/segment>
-&lt;/unit></programlisting>
+      intent="Changed 'listo' to 'disponible' to match corporate terminology."&gt;
+      &lt;pvn:value&gt;Su certificado anual de impuestos ya está disponible para descargar.&lt;/pvn:value&gt;
+    &lt;/pvn:change&gt;
+  &lt;/pvn:provenance&gt;
+  &lt;segment&gt;
+    &lt;source&gt;Your annual tax certificate is now available for download.&lt;/source&gt;
+    &lt;target&gt;Su certificado anual de impuestos ya está disponible para descargar.&lt;/target&gt;
+  &lt;/segment&gt;
+&lt;/unit&gt;</programlisting>
 
-    <para>A consumer that only inspects the current <code>&lt;target></code> sees a finished
+    <para>A consumer that only inspects the current <code>&lt;target&gt;</code> sees a finished
       translation with no indication of how it was produced. A consumer that reads the full
-      <code>&lt;pvn:provenance></code> chain can instead tell that the entry was
+      <code>&lt;pvn:provenance&gt;</code> chain can instead tell that the entry was
       machine-translated and then human-reviewed, and could equally well have told the reverse,
       or that no human ever touched it, had the chain been different.</para>
   </section>
@@ -614,36 +628,36 @@
     <title>Glossary Terminology on Harvested Units</title>
 
     <para>XLIFF 2.x defines a Glossary module (<code>gls:</code>) that lets a
-      <code>&lt;unit></code> carry a <code>&lt;gls:glossary></code> element containing one
-      or more <code>&lt;gls:glossEntry></code> elements, each recording a source-language
-      <code>&lt;gls:term></code>, its approved target-language
-      <code>&lt;gls:translation></code>, and an optional <code>&lt;gls:definition></code>.
+      <code>&lt;unit&gt;</code> carry a <code>&lt;gls:glossary&gt;</code> element containing one
+      or more <code>&lt;gls:glossEntry&gt;</code> elements, each recording a source-language
+      <code>&lt;gls:term&gt;</code>, its approved target-language
+      <code>&lt;gls:translation&gt;</code>, and an optional <code>&lt;gls:definition&gt;</code>.
       Because harvesting a unit into a TM store, as described in <link linkend="harvesting">Harvesting Translation Memory Entries</link>, copies its content
-      unchanged, any <code>&lt;gls:glossary></code> annotation already present on a source
+      unchanged, any <code>&lt;gls:glossary&gt;</code> annotation already present on a source
       unit is preserved automatically: no special handling is required to retain it, and none is
       possible to accidentally lose, since harvesting a unit means copying the whole unit.</para>
 
     <para>This turns a store built from terminology-annotated projects into more than a
       collection of reusable translations: it is also a terminology reference. A TM consumer
-      that finds a match can inspect the matched unit's <code>&lt;gls:glossary></code>
+      that finds a match can inspect the matched unit's <code>&lt;gls:glossary&gt;</code>
       element to see which terms that translation was required to use, and how they were
       rendered, without maintaining a separate glossary system alongside the store. The same
       content is also available to whichever retrieval mechanism is used, as described in <link linkend="implementation">Creating and Searching a        Translation Memory Store</link>: an XML-aware database can query on
-      <code>&lt;gls:term></code> text directly, and a vector database can index it alongside
+      <code>&lt;gls:term&gt;</code> text directly, and a vector database can index it alongside
       the segment's source and target text.</para>
 
-    <programlisting format="linespecific">&lt;unit id="tm-0002">
-  &lt;gls:glossary xmlns:gls="urn:oasis:names:tc:xliff:glossary:2.0">
-    &lt;gls:glossEntry>
-      &lt;gls:term>fiscal year&lt;/gls:term>
-      &lt;gls:translation>año fiscal&lt;/gls:translation>
-    &lt;/gls:glossEntry>
-  &lt;/gls:glossary>
-  &lt;segment>
-    &lt;source>Download your certificate before the end of the fiscal year.&lt;/source>
-    &lt;target>Descargue su certificado antes de que finalice el año fiscal.&lt;/target>
-  &lt;/segment>
-&lt;/unit></programlisting>
+    <programlisting format="linespecific">&lt;unit id="tm-0002"&gt;
+  &lt;gls:glossary xmlns:gls="urn:oasis:names:tc:xliff:glossary:2.0"&gt;
+    &lt;gls:glossEntry&gt;
+      &lt;gls:term&gt;fiscal year&lt;/gls:term&gt;
+      &lt;gls:translation&gt;año fiscal&lt;/gls:translation&gt;
+    &lt;/gls:glossEntry&gt;
+  &lt;/gls:glossary&gt;
+  &lt;segment&gt;
+    &lt;source&gt;Download your certificate before the end of the fiscal year.&lt;/source&gt;
+    &lt;target&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/target&gt;
+  &lt;/segment&gt;
+&lt;/unit&gt;</programlisting>
 
     <para>A future TM lookup that matches this unit's source text now also surfaces the approved
       term mapping for "fiscal year," letting a consumer enforce the same terminology choice
@@ -653,66 +667,66 @@
   <section id="tmFormatExample">
     <title>Example</title>
 
-    <para>A single translated document only ever has one <code>&lt;file></code>, so nothing
+    <para>A single translated document only ever has one <code>&lt;file&gt;</code>, so nothing
       about it shows translation memory <emphasis>reuse</emphasis>. The following example
       instead shows a TM store: an XLIFF document aggregating entries extracted from two
       unrelated projects, translated five months apart. The second project reuses a sentence
       already translated for the first, which is exactly the situation a translation memory
       exists to detect and exploit. Because both projects remain inside a single XLIFF
-      document, each entry stays traceable to the <code>&lt;file></code> (and therefore the
+      document, each entry stays traceable to the <code>&lt;file&gt;</code> (and therefore the
       project) it came from, in the order it was added to the store, which a flat TMX
-      <code>&lt;tu></code> list cannot represent.</para>
+      <code>&lt;tu&gt;</code> list cannot represent.</para>
 
     <programlisting format="linespecific">&lt;xliff version="2.3" srcLang="en" trgLang="es"
        xmlns="urn:oasis:names:tc:xliff:document:2.3"
-       xmlns:pvn="urn:oasis:names:tc:xliff:pvn:2.3">
-  &lt;file id="f1" original="manual/chapter3.html">
-    &lt;unit id="tm-0001">
-      &lt;segment>
-        &lt;source>Your annual tax certificate is now available for download.&lt;/source>
-        &lt;target>Su certificado fiscal anual ya está disponible para descarga.&lt;/target>
-      &lt;/segment>
-    &lt;/unit>
-    &lt;unit id="tm-0002">
-      &lt;pvn:provenance>
-        &lt;pvn:change agent="Acme MT" appliesTo="target" timestamp="2026-01-15T10:15:00.000Z">
-          &lt;pvn:value>Descargue su certificado antes de que finalice el año fiscal.&lt;/pvn:value>
-        &lt;/pvn:change>
-      &lt;/pvn:provenance>
-      &lt;segment>
-        &lt;source>Download your certificate before the end of the fiscal year.&lt;/source>
-        &lt;target>Descargue su certificado antes de que finalice el año fiscal.&lt;/target>
-      &lt;/segment>
-    &lt;/unit>
-  &lt;/file>
-  &lt;file id="f2" original="app/ui-strings.json">
-    &lt;unit id="tm-1001">
-      &lt;pvn:provenance>
+       xmlns:pvn="urn:oasis:names:tc:xliff:pvn:2.3"&gt;
+  &lt;file id="f1" original="manual/chapter3.html"&gt;
+    &lt;unit id="tm-0001"&gt;
+      &lt;segment&gt;
+        &lt;source&gt;Your annual tax certificate is now available for download.&lt;/source&gt;
+        &lt;target&gt;Su certificado fiscal anual ya está disponible para descarga.&lt;/target&gt;
+      &lt;/segment&gt;
+    &lt;/unit&gt;
+    &lt;unit id="tm-0002"&gt;
+      &lt;pvn:provenance&gt;
+        &lt;pvn:change agent="Acme MT" appliesTo="target" timestamp="2026-01-15T10:15:00.000Z"&gt;
+          &lt;pvn:value&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/pvn:value&gt;
+        &lt;/pvn:change&gt;
+      &lt;/pvn:provenance&gt;
+      &lt;segment&gt;
+        &lt;source&gt;Download your certificate before the end of the fiscal year.&lt;/source&gt;
+        &lt;target&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/target&gt;
+      &lt;/segment&gt;
+    &lt;/unit&gt;
+  &lt;/file&gt;
+  &lt;file id="f2" original="app/ui-strings.json"&gt;
+    &lt;unit id="tm-1001"&gt;
+      &lt;pvn:provenance&gt;
         &lt;pvn:change agent="TM Reuse" appliesTo="target" timestamp="2026-06-30T09:02:00.000Z"
-          intent="100% match reused from tm-0002 (manual/chapter3.html).">
-          &lt;pvn:value>Descargue su certificado antes de que finalice el año fiscal.&lt;/pvn:value>
-        &lt;/pvn:change>
-      &lt;/pvn:provenance>
-      &lt;segment>
-        &lt;source>Download your certificate before the end of the fiscal year.&lt;/source>
-        &lt;target>Descargue su certificado antes de que finalice el año fiscal.&lt;/target>
-      &lt;/segment>
-    &lt;/unit>
-    &lt;unit id="tm-1002">
-      &lt;segment>
-        &lt;source>Your session will expire in five minutes.&lt;/source>
-        &lt;target>Su sesión caducará en cinco minutos.&lt;/target>
-      &lt;/segment>
-    &lt;/unit>
-  &lt;/file>
-&lt;/xliff></programlisting>
+          intent="100% match reused from tm-0002 (manual/chapter3.html)."&gt;
+          &lt;pvn:value&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/pvn:value&gt;
+        &lt;/pvn:change&gt;
+      &lt;/pvn:provenance&gt;
+      &lt;segment&gt;
+        &lt;source&gt;Download your certificate before the end of the fiscal year.&lt;/source&gt;
+        &lt;target&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/target&gt;
+      &lt;/segment&gt;
+    &lt;/unit&gt;
+    &lt;unit id="tm-1002"&gt;
+      &lt;segment&gt;
+        &lt;source&gt;Your session will expire in five minutes.&lt;/source&gt;
+        &lt;target&gt;Su sesión caducará en cinco minutos.&lt;/target&gt;
+      &lt;/segment&gt;
+    &lt;/unit&gt;
+  &lt;/file&gt;
+&lt;/xliff&gt;</programlisting>
 
     <para>Because <code>tm-1001</code> and <code>tm-0002</code> share the same
-      <code>&lt;source></code> text, a TM consumer can find the reuse with a plain text
+      <code>&lt;source&gt;</code> text, a TM consumer can find the reuse with a plain text
       comparison across the store, exactly as it would across a flat TMX file, then attribute
       that reuse using the Provenance module's <code>intent</code> attribute instead of a
-      free-text TMX <code>&lt;prop></code>. And because both entries remain inside
-      <code>&lt;file></code> elements that retain their own <code>original</code> attribute,
+      free-text TMX <code>&lt;prop&gt;</code>. And because both entries remain inside
+      <code>&lt;file&gt;</code> elements that retain their own <code>original</code> attribute,
       the store also records which project each translation came from and in what order it was
       added, something a TMX export of the same two projects would have discarded.</para>
   </section>
@@ -723,7 +737,7 @@
   <para>An XLIFF document is bilingual: it declares a single <code>srcLang</code> and a single
     <code>trgLang</code>. A translation memory, however, is often required to hold or exchange
     content across more than two languages. TMX addresses this within a single file, because a
-    <code>&lt;tu></code> can hold any number of <code>&lt;tuv></code> elements, one per
+    <code>&lt;tu&gt;</code> can hold any number of <code>&lt;tuv&gt;</code> elements, one per
     language.</para>
 
   <para>This document recommends addressing the same requirement not by making an individual
@@ -773,14 +787,14 @@
       that share a common <code>srcLang</code> and were extracted from the same source content.
       A file with no counterpart sharing its source is simply the only member of its own aligned
       set. Corresponding translation units across the files in an aligned set use the same
-      <code>&lt;unit></code> <code>id</code> value (and, where segmented, the same
-      <code>&lt;segment></code> <code>id</code> value). This is what lets a consumer treat
+      <code>&lt;unit&gt;</code> <code>id</code> value (and, where segmented, the same
+      <code>&lt;segment&gt;</code> <code>id</code> value). This is what lets a consumer treat
       aligned-set membership as a guarantee rather than a hint: a match against a given
-      <code>&lt;unit></code> <code>id</code> in one file of the set is known to correspond to
+      <code>&lt;unit&gt;</code> <code>id</code> in one file of the set is known to correspond to
       the same source context in every other file of the set, which lets a tool synthesize a
       multi-target match across every language in the set directly from a single-language
       lookup, without re-querying each file separately. This mirrors, at the package level, the
-      alignment that a multilingual <code>&lt;tu></code> provides in a single TMX file, while
+      alignment that a multilingual <code>&lt;tu&gt;</code> provides in a single TMX file, while
       extending it to packages whose source language differs from one aligned set to the
       next.</para>
 
@@ -802,32 +816,32 @@
     <title>Manifest File</title>
 
     <para>The manifest is an XML file, named <code>xliff-manifest.xml</code>, placed at the root of
-      the package. Its root <code>&lt;tmPackage></code> element may carry a
+      the package. Its root <code>&lt;tmPackage&gt;</code> element may carry a
       <code>packageId</code> attribute identifying the package and a <code>created</code>
       attribute recording when it was assembled; both are informational and carry no processing
       requirement. It groups the package's XLIFF files into one or more
-      <code>&lt;alignedSet></code> elements, each declaring the shared <code>srcLang</code> of
-      its members and may carry a <code>&lt;description></code> child element with a
+      <code>&lt;alignedSet&gt;</code> elements, each declaring the shared <code>srcLang</code> of
+      its members and may carry a <code>&lt;description&gt;</code> child element with a
       human-readable summary of what the set represents. Within an aligned set, each file is
-      listed as a <code>&lt;file></code> element giving the <code>href</code> path to the file
+      listed as a <code>&lt;file&gt;</code> element giving the <code>href</code> path to the file
       within the package and the <code>trgLang</code> it represents, and may carry a
       <code>hash</code> attribute so a consumer can verify the file was not corrupted or altered
       in transit.</para>
 
     <programlisting format="linespecific">&lt;tmPackage xmlns="urn:oasis:names:tc:xliff:tm-manifest:1.0" version="1.0"
-    packageId="pkg-2026-finance-tm" created="2026-07-10T13:43:00Z">
-  &lt;alignedSet id="set-01" srcLang="en">
-    &lt;description>Financial terminology memory extracted from Q2 2026 projects.&lt;/description>
+    packageId="pkg-2026-finance-tm" created="2026-07-10T13:43:00Z"&gt;
+  &lt;alignedSet id="set-01" srcLang="en"&gt;
+    &lt;description&gt;Financial terminology memory extracted from Q2 2026 projects.&lt;/description&gt;
     &lt;file href="en-es.xlf" trgLang="es"
-      hash="sha256:3451e18e0aa54c65398509e1decd963e1ea1fafa4dee37fde6b1e2585c0f74ec"/>
+      hash="sha256:3451e18e0aa54c65398509e1decd963e1ea1fafa4dee37fde6b1e2585c0f74ec"/&gt;
     &lt;file href="en-fr.xlf" trgLang="fr"
-      hash="sha256:ec076145e71a8c08b9e78253ceac02bc9a0f98a56577216987ab6dea15e7b457"/>
-  &lt;/alignedSet>
-  &lt;alignedSet id="set-02" srcLang="fr">
+      hash="sha256:ec076145e71a8c08b9e78253ceac02bc9a0f98a56577216987ab6dea15e7b457"/&gt;
+  &lt;/alignedSet&gt;
+  &lt;alignedSet id="set-02" srcLang="fr"&gt;
     &lt;file href="fr-de.xlf" trgLang="de"
-      hash="sha256:6dc9abf3aace245aefb08f4220e8355dc237de9ef289c60c87abd734ed552986"/>
-  &lt;/alignedSet>
-&lt;/tmPackage></programlisting>
+      hash="sha256:6dc9abf3aace245aefb08f4220e8355dc237de9ef289c60c87abd734ed552986"/&gt;
+  &lt;/alignedSet&gt;
+&lt;/tmPackage&gt;</programlisting>
 
     <para>A manifest is not required to declare the same <code>srcLang</code> for every aligned
       set it contains, as the example above illustrates: <code>en-es.xlf</code> and
@@ -848,7 +862,7 @@
     <para>A <code>hash</code> value is expressed as <code>algorithm:digest</code>, where
       <code>algorithm</code> identifies the hash function used (<code>sha256</code> is
       recommended) and <code>digest</code> is the lowercase hexadecimal digest it produces. Where
-      a <code>&lt;file></code> entry carries a <code>hash</code> value, an exchanging tool
+      a <code>&lt;file&gt;</code> entry carries a <code>hash</code> value, an exchanging tool
       should validate the extracted file's content against it before committing that content to
       a TM store, and should treat a mismatch as a sign of a corrupted or incomplete transfer
       rather than importing it. A matching hash only guards against accidental
@@ -879,7 +893,7 @@
       consumed independently by a tool that only needs one language pair, or together by a tool
       that reads <code>xliff-manifest.xml</code> to reconstruct the full set. <code>en-es.xlf</code>
       and <code>en-fr.xlf</code> share a common source language and belong to the same aligned
-      set, so they are aligned by <code>&lt;unit></code> and <code>&lt;segment></code>
+      set, so they are aligned by <code>&lt;unit&gt;</code> and <code>&lt;segment&gt;</code>
       <code>id</code> as described in <link linkend="packageStructure">Package Structure</link>; <code>fr-de.xlf</code> has no
       source language in common with the other two files and forms its own aligned set, outside
       that alignment.</para>
@@ -899,18 +913,18 @@
     <para>with the manifest updated to match:</para>
 
     <programlisting format="linespecific">&lt;tmPackage xmlns="urn:oasis:names:tc:xliff:tm-manifest:1.0" version="1.0"
-    packageId="pkg-2026-finance-tm" created="2026-07-10T13:43:00Z">
-  &lt;alignedSet id="set-01" srcLang="en">
+    packageId="pkg-2026-finance-tm" created="2026-07-10T13:43:00Z"&gt;
+  &lt;alignedSet id="set-01" srcLang="en"&gt;
     &lt;file href="en-es/en-es.xlf" trgLang="es"
-      hash="sha256:3451e18e0aa54c65398509e1decd963e1ea1fafa4dee37fde6b1e2585c0f74ec"/>
+      hash="sha256:3451e18e0aa54c65398509e1decd963e1ea1fafa4dee37fde6b1e2585c0f74ec"/&gt;
     &lt;file href="en-fr/en-fr.xlf" trgLang="fr"
-      hash="sha256:ec076145e71a8c08b9e78253ceac02bc9a0f98a56577216987ab6dea15e7b457"/>
-  &lt;/alignedSet>
-  &lt;alignedSet id="set-02" srcLang="fr">
+      hash="sha256:ec076145e71a8c08b9e78253ceac02bc9a0f98a56577216987ab6dea15e7b457"/&gt;
+  &lt;/alignedSet&gt;
+  &lt;alignedSet id="set-02" srcLang="fr"&gt;
     &lt;file href="fr-de/fr-de.xlf" trgLang="de"
-      hash="sha256:6dc9abf3aace245aefb08f4220e8355dc237de9ef289c60c87abd734ed552986"/>
-  &lt;/alignedSet>
-&lt;/tmPackage></programlisting>
+      hash="sha256:6dc9abf3aace245aefb08f4220e8355dc237de9ef289c60c87abd734ed552986"/&gt;
+  &lt;/alignedSet&gt;
+&lt;/tmPackage&gt;</programlisting>
 
     <para>Both layouts are valid and equivalent: a conformant consumer resolves every file
       through the <code>href</code> value recorded in the manifest rather than by assuming
@@ -955,16 +969,16 @@
   </note>
 
   <para>Organizations with an existing SQL-based translation memory engine, many of which
-    already parse a source/target pair out of a TMX <code>&lt;tu></code>/<code>&lt;tuv></code>
+    already parse a source/target pair out of a TMX <code>&lt;tu&gt;</code>/<code>&lt;tuv&gt;</code>
     and store it in relational tables, do not need to replace that engine to work with a store
     described in this document: the same import step can instead read
-    <code>&lt;source></code>/<code>&lt;target></code> content directly out of XLIFF
-    <code>&lt;segment></code> elements. This is a low-effort migration path that reuses
+    <code>&lt;source&gt;</code>/<code>&lt;target&gt;</code> content directly out of XLIFF
+    <code>&lt;segment&gt;</code> elements. This is a low-effort migration path that reuses
     existing search and scoring logic, but on its own it does not bring the context-aware
     retrieval described in <link linkend="xmlDatabaseApproach">XML-Aware Database and XPath Retrieval</link> or the
     paraphrase-level retrieval described in <link linkend="vectorDatabaseApproach">Vector Database and Similarity Search</link>: a
     relational schema built around a flat source/target pair typically discards the same
-    document order, <code>&lt;file></code> origin, and grouping that a flat TMX export
+    document order, <code>&lt;file&gt;</code> origin, and grouping that a flat TMX export
     discards, unless the importer is extended to capture them as additional columns.</para>
 
   <section id="xmlDatabaseApproach">
@@ -973,8 +987,8 @@
     <para>Because a translation memory store described in this document is plain, well-formed
       XLIFF, it can be loaded directly into an XML-aware database and queried with XPath or
       XQuery, without any transformation of its content. A query can match on
-      <code>&lt;source></code> text, restrict candidates to a particular
-      <code>&lt;file></code> <code>original</code> value or Provenance attribute as described
+      <code>&lt;source&gt;</code> text, restrict candidates to a particular
+      <code>&lt;file&gt;</code> <code>original</code> value or Provenance attribute as described
       in <link linkend="provenanceMetadata">Provenance Metadata for        Translation Memory Entries</link>, or exploit the preserved document order described in
       <link linkend="structuralOrder">Structural Order and Segment        Context</link> to retrieve a match together with its neighboring segments.</para>
 
@@ -988,22 +1002,22 @@
       contains two entries with identical source text, harvested from two different
       documents:</para>
 
-    <programlisting format="linespecific">&lt;file id="f1" original="manual/chapter3.html">
-  &lt;unit id="tm-0002">
-    &lt;segment>
-      &lt;source>Download your certificate before the end of the fiscal year.&lt;/source>
-      &lt;target>Descargue su certificado antes de que finalice el año fiscal.&lt;/target>
-    &lt;/segment>
-  &lt;/unit>
-&lt;/file>
-&lt;file id="f2" original="app/ui-strings.json">
-  &lt;unit id="tm-1001">
-    &lt;segment>
-      &lt;source>Download your certificate before the end of the fiscal year.&lt;/source>
-      &lt;target>Descargue su certificado antes de que finalice el año fiscal.&lt;/target>
-    &lt;/segment>
-  &lt;/unit>
-&lt;/file></programlisting>
+    <programlisting format="linespecific">&lt;file id="f1" original="manual/chapter3.html"&gt;
+  &lt;unit id="tm-0002"&gt;
+    &lt;segment&gt;
+      &lt;source&gt;Download your certificate before the end of the fiscal year.&lt;/source&gt;
+      &lt;target&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/target&gt;
+    &lt;/segment&gt;
+  &lt;/unit&gt;
+&lt;/file&gt;
+&lt;file id="f2" original="app/ui-strings.json"&gt;
+  &lt;unit id="tm-1001"&gt;
+    &lt;segment&gt;
+      &lt;source&gt;Download your certificate before the end of the fiscal year.&lt;/source&gt;
+      &lt;target&gt;Descargue su certificado antes de que finalice el año fiscal.&lt;/target&gt;
+    &lt;/segment&gt;
+  &lt;/unit&gt;
+&lt;/file&gt;</programlisting>
 
     <para>An XPath query that matches on source text alone:</para>
 
@@ -1013,7 +1027,7 @@
       the same exact source text. If the unit currently being translated originated from
       <code>manual/chapter3.html</code>, the query can be narrowed to prefer an in-context exact
       match, as described in <link linkend="structuralOrder">Structural        Order and Segment Context</link>, by also constraining the enclosing
-      <code>&lt;file></code> element's <code>original</code> attribute:</para>
+      <code>&lt;file&gt;</code> element's <code>original</code> attribute:</para>
 
     <programlisting format="linespecific">//file[@original = 'manual/chapter3.html']
     /unit[segment/source = 'Download your certificate before the end of the fiscal year.']</programlisting>
@@ -1025,14 +1039,14 @@
   <section id="vectorDatabaseApproach">
     <title>Vector Database and Similarity Search</title>
 
-    <para>Alternatively, the <code>&lt;source></code> (and, where useful,
-      <code>&lt;target></code>) text of each harvested <code>&lt;segment></code> can be
+    <para>Alternatively, the <code>&lt;source&gt;</code> (and, where useful,
+      <code>&lt;target&gt;</code>) text of each harvested <code>&lt;segment&gt;</code> can be
       converted to a numeric embedding by a text embedding model and indexed in a vector
-      database, with each vector referencing the <code>&lt;unit></code> and
-      <code>&lt;file></code> it was derived from. Retrieval is then performed as a similarity
+      database, with each vector referencing the <code>&lt;unit&gt;</code> and
+      <code>&lt;file&gt;</code> it was derived from. Retrieval is then performed as a similarity
       search over embeddings rather than an exact or XPath-based text match, which can surface
       fuzzy matches that share meaning but not exact wording. As with the XML-database approach,
-      the enclosing <code>&lt;file></code> <code>original</code> attribute and Provenance
+      the enclosing <code>&lt;file&gt;</code> <code>original</code> attribute and Provenance
       metadata remain available as filters that can be applied alongside, or after, the
       similarity search to narrow candidates.</para>
 
@@ -1043,7 +1057,7 @@
 
     <para>Continuing the example from <link linkend="xmlDatabaseApproach">XML-Aware Database and XPath Retrieval</link>, the same
       two entries could instead be indexed as vectors, each referencing the
-      <code>&lt;unit></code> and originating <code>&lt;file></code> it was derived from
+      <code>&lt;unit&gt;</code> and originating <code>&lt;file&gt;</code> it was derived from
       (embedding values abbreviated for illustration):</para>
 
     <programlisting format="linespecific">tm-0002  original=manual/chapter3.html  "Download your certificate before the end of the fiscal year."  [0.114, -0.028, 0.301, ...]
@@ -1073,9 +1087,9 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
 
     <para>A vector database's own distance metric only measures how similar a candidate is to
       the query; it has no notion of what that candidate cost to produce. Where a harvested
-      entry's <code>&lt;pvn:provenance></code> chain, described in <link linkend="provenanceMetadata">Provenance Metadata for        Translation Memory Entries</link>, includes a <code>&lt;pvn:usage></code> element,
+      entry's <code>&lt;pvn:provenance&gt;</code> chain, described in <link linkend="provenanceMetadata">Provenance Metadata for        Translation Memory Entries</link>, includes a <code>&lt;pvn:usage&gt;</code> element,
       implementers should map its text value alongside its <code>usageUnit</code> attribute as
-      additional metadata fields on the indexed vector. Because <code>&lt;pvn:usage></code>
+      additional metadata fields on the indexed vector. Because <code>&lt;pvn:usage&gt;</code>
       records the computational cost of producing a change, for example the number of tokens a
       machine translation agent consumed to generate a target, a similarity search can then
       weight or filter candidates by that cost in addition to similarity score, for instance
@@ -1086,7 +1100,7 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
   </section>
 
   <para>Beyond translation-pair lookup, a concordance-style search, returning every stored entry
-    whose <code>&lt;source></code> or <code>&lt;target></code> contains a given text
+    whose <code>&lt;source&gt;</code> or <code>&lt;target&gt;</code> contains a given text
     fragment across every language present in the store, is a common complementary query mode.
     Either approach in this section can support it: an XPath <code>contains()</code> predicate
     for an XML-aware database, or a plain substring or full-text index alongside the vector index
@@ -1119,8 +1133,8 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
     against archives crafted to consume excessive disk space or memory when decompressed.</para>
 </section>
 
-  
-  <appendix id="annexA" label="A" role="normative">
+  <!-- Annexes (normative, integral part of this document) -->
+  <appendix role="normative" label="A" id="annexA">
   <title>License, Document Status and Notices</title>
 
   <para>(This annex forms an integral part of this document.)</para>
@@ -1174,7 +1188,7 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
       right to enforce its marks against misleading uses. Please see <ulink url="https://www.oasis-open.org/policies-guidelines/trademark/">https://www.oasis-open.org/policies-guidelines/trademark/</ulink> for guidance.</para>
   </section>
 </appendix>
-  <appendix id="annexB" label="B" role="normative">
+  <appendix role="normative" label="B" id="annexB">
   <title>Bibliography</title>
 
   <para>(This annex forms an integral part of this document.)</para>
@@ -1208,8 +1222,8 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
   </section>
 </appendix>
 
-  
-  <appendix id="acknowledgements" label="1" role="informative">
+  <!-- Appendices (informational, not integral to this document) -->
+  <appendix role="informative" label="1" id="acknowledgements">
   <title>Acknowledgments</title>
 
   <para>(This appendix does not form an integral part of this document and is
@@ -1278,10 +1292,10 @@ tm-1001  original=app/ui-strings.json   "Download your certificate before the en
       acknowledged:</para>
 
     <para><emphasis>&lt; Placeholder: full list of individuals who were members of the OASIS
-      XLIFF TC during the creation of this document. ></emphasis></para>
+      XLIFF TC during the creation of this document. &gt;</emphasis></para>
   </section>
 </appendix>
-  <appendix id="changeTracking" label="2" role="informative">
+  <appendix role="informative" label="2" id="changeTracking">
   <title>Changes From Previous Version</title>
 
   <para>(This appendix does not form an integral part of this document and is

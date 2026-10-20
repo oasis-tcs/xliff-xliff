@@ -3,7 +3,7 @@
 
 <!ENTITY % xinclude SYSTEM "docbook/xinclude.mod">
 %xinclude;
-
+<!ENTITY pubyear "2026">
 ]>
 <appendix role="normative" label="A" id="annexA">
   <title>License, Document Status and Notices</title>

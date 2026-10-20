@@ -19,9 +19,9 @@
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <olink targetdoc="../../elements/provenance/change.xml"
-      targetptr="change">
-      <code>&lt;change&gt;</code>
+  <para><emphasis>Used in:</emphasis> <olink targetdoc="../../elements/provenance/value.xml"
+      targetptr="provenance_value">
+      <code>&lt;value&gt;</code>
     </olink>. REQUIRED.</para>
 
   <para>

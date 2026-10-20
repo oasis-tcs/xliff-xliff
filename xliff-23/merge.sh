@@ -10,7 +10,8 @@ PDF_FILE=out/pdf/xliff-extended-v2.3-part2.pdf
 mkdir -p out/html out/pdf
 
 rm -f $XML_FILE $HTML_FILE $FO_FILE $PDF_FILE
-$JAVA_HOME/bin/java -cp lib/merger.jar com.maxprograms.xml.Merger xliff23.xml $XML_FILE
+
+typesbook -i xliff23.xml -o $XML_FILE 
 
 $JAVA_HOME/bin/java -jar lib/saxon.jar -o $HTML_FILE $XML_FILE stylesheets/oasis-specification-html.xsl
 

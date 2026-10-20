@@ -57,17 +57,16 @@
                 <member>1 = one</member>
                 <member>+ = one or more</member>
                 <member>? = zero or one</member>
-                <member>* = zero, one or more</member>
             </simplelist>
 
             <programlisting format="linespecific">
 <olink targetdoc="../elements/provenance/provenance.xml" targetptr="provenance_element">&lt;provenance&gt;</olink>
         |
-        +---<olink targetdoc="../elements/provenance/change.xml" targetptr="change">&lt;change&gt;</olink>
+        +---<olink targetdoc="../../elements/provenance/change.xml" targetptr="change">&lt;change&gt;</olink>
             |
-            +---<olink targetdoc="../elements/provenance/value.xml" targetptr="provenance_value">&lt;value&gt;</olink>
+            +---<olink targetdoc="../../elements/provenance/value.xml" targetptr="provenance_value">&lt;value&gt;</olink>
             |
-            ?---<olink targetdoc="../elements/provenance/usage.xml" targetptr="usage">&lt;usage&gt;</olink>
+            ?---<olink targetdoc="../../elements/provenance/usage.xml" targetptr="usage">&lt;usage&gt;</olink>
         </programlisting>
 
             <xi:include href="../../elements/provenance/provenance.xml"
