@@ -63,14 +63,11 @@
   </xs:element>
 
   <xs:element name="value">
-    <xs:complexType mixed="false">
-      <xs:simpleContent>
-        <xs:extension base="xs:string">
-          <xs:attribute name="appliesTo" use="required" />
-          <xs:attribute name="ref" use="optional" type="xs:anyURI" />
-          <xs:anyAttribute namespace="##other" processContents="lax" />
-        </xs:extension>
-      </xs:simpleContent>
+    <xs:complexType mixed="true">
+      <xs:group ref="xlf:inline" minOccurs="0" maxOccurs="unbounded" />
+      <xs:attribute name="appliesTo" use="required" />
+      <xs:attribute name="ref" use="optional" type="xs:anyURI" />
+      <xs:anyAttribute namespace="##other" processContents="lax" />
     </xs:complexType>
   </xs:element>
 

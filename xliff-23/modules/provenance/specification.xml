@@ -54,7 +54,6 @@
             <title>Tree Structure</title>
             <para>Legend:</para>
             <simplelist type="vert">
-                <member>1 = one</member>
                 <member>+ = one or more</member>
                 <member>? = zero or one</member>
             </simplelist>

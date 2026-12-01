@@ -86,7 +86,7 @@
       </editor>
     </authorgroup>
 
-    <pubdate>20 October 2026</pubdate>
+    <pubdate>01 December 2026</pubdate>
 
     <copyright>
       <year>2026</year>
@@ -119,7 +119,7 @@
       <para>When referencing this document, the following citation format should be used:</para>
       <para><emphasis role="strong">[XLIFF-2.3-part2]</emphasis></para>
       <para>XLIFF Version 2.3 Part 2: Extended. Edited by Rodolfo M. Raya and Lucía Morado
-        Vázquez 20 October 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
+        Vázquez 01 December 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
         Latest stage <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
       </para>
     </legalnotice>
@@ -1424,7 +1424,7 @@
       <para><emphasis>Rationale:</emphasis> Using a standalone placeholder code for a spanning code
         does not allow for controlling the span (for instance tag order and data integrity) when
         modifying inline content and is in <emphasis>direct contradiction</emphasis> to the business
-        logic described in <link linkend="representingcodes">Representation of the codes</link> and normative statements included in <link linkend="spanningcodeusage">Usage of &lt;pc&gt; and          &lt;sc&gt;/&lt;ec&gt;</link>
+        logic described in <link linkend="representingcodes">Representation of the codes</link> and normative statements included in <link linkend="spanningcodeusage">Usage of &lt;pc&gt; and           &lt;sc&gt;/&lt;ec&gt;</link>
       </para>
     </listitem>
   </itemizedlist>
@@ -1878,7 +1878,7 @@
   <itemizedlist>
     <title>Constraints</title>
     <listitem>
-      <para>The <link linkend="xml_namespace">[XML          namespace]</link> MUST NOT be used at this extension point.</para>
+      <para>The <link linkend="xml_namespace">[XML           namespace]</link> MUST NOT be used at this extension point.</para>
     </listitem>
     <listitem>
       <para>The following XLIFF Module attributes are explicitly allowed by the wildcard
@@ -1897,7 +1897,7 @@
 
   </itemizedlist>
 
-  <para>See the <link linkend="annotations">Annotations      section</link> for more details and examples on how to use the <link linkend="mrk"><code>&lt;mrk&gt;</code></link> element.</para>
+  <para>See the <link linkend="annotations">Annotations       section</link> for more details and examples on how to use the <link linkend="mrk"><code>&lt;mrk&gt;</code></link> element.</para>
 </section>
     <section id="sm">
   <title>sm</title>
@@ -1940,7 +1940,7 @@
   <itemizedlist>
     <title>Constraints</title>
     <listitem>
-      <para>The <link linkend="xml_namespace">[XML          namespace]</link> MUST NOT be used at this extension point.</para>
+      <para>The <link linkend="xml_namespace">[XML           namespace]</link> MUST NOT be used at this extension point.</para>
     </listitem>
     <listitem>
       <para>The following XLIFF Module attributes are explicitly allowed by the wildcard
@@ -1959,7 +1959,7 @@
 
   </itemizedlist>
 
-  <para>See the <link linkend="annotations">Annotations      section</link> for more details and examples on how to use the <link linkend="sm"><code>&lt;sm&gt;</code></link> element.</para>
+  <para>See the <link linkend="annotations">Annotations       section</link> for more details and examples on how to use the <link linkend="sm"><code>&lt;sm&gt;</code></link> element.</para>
 </section>
     <section id="em">
   <title>em</title>
@@ -1985,7 +1985,7 @@
     <member>- <link linkend="startref"><code>startRef</code></link>, REQUIRED</member>
   </simplelist>
 
-  <para>See the <link linkend="annotations">Annotations      section</link> for more details and examples on how to use the <link linkend="em"><code>&lt;em&gt;</code></link> element.</para>
+  <para>See the <link linkend="annotations">Annotations       section</link> for more details and examples on how to use the <link linkend="em"><code>&lt;em&gt;</code></link> element.</para>
 </section>
  </section>
 </section>
@@ -2832,7 +2832,7 @@
                 N, where N is the number of all current <link linkend="segment"><code>&lt;segment&gt;</code></link> and <link linkend="ignorable"><code>&lt;ignorable&gt;</code></link> children of the said <link linkend="unit"><code>&lt;unit&gt;</code></link> element.</para>
         </listitem>
     </itemizedlist>
-    <para>See the <link linkend="segorder">Segments            Order</link> section for the normative usage description.</para>
+    <para>See the <link linkend="segorder">Segments             Order</link> section for the normative usage description.</para>
 </section>
 
     <section id="original">
@@ -2895,7 +2895,7 @@
   <itemizedlist>
     <listitem>
       <para>When used in a <link linkend="note">&lt;note&gt;</link> element, the URI value is referring to a <link linkend="segment"><code>&lt;segment&gt;</code></link>, <link linkend="source"><code>&lt;source&gt;</code></link> or <link linkend="target"><code>&lt;target&gt;</code></link> element within the same enclosing <link linkend="unit"><code>&lt;unit&gt;</code></link>.</para>
-      <para>When used in a <link linkend="termAnnotation">term          annotation</link>, the URI value is referring to a resource providing information about
+      <para>When used in a <link linkend="termAnnotation">term           annotation</link>, the URI value is referring to a resource providing information about
         the term.</para>
     </listitem>
 
@@ -5218,7 +5218,7 @@ Palouse horses&lt;fn&gt;A Palouse horse is the same as
     <itemizedlist>
       <listitem>
         <para>The text nodes are in Unicode Normalized Form C defined in the Unicode Annex #15:
-          Unicode Normalization Forms <link linkend="uax15">[UAX            #15]</link>.</para>
+          Unicode Normalization Forms <link linkend="uax15">[UAX             #15]</link>.</para>
       </listitem>
 
       <listitem>
@@ -5251,7 +5251,7 @@ Palouse horses&lt;fn&gt;A Palouse horse is the same as
 
   <para>In the context of XLIFF, other types representations sometimes called "segmentation" can be
     represented using annotations. For example: the terms in a segment can be identified and marked
-    up using the <link linkend="termAnnotation">term      annotation</link>.</para>
+    up using the <link linkend="termAnnotation">term       annotation</link>.</para>
 
   <para>XLIFF does not specify how segmentation is carried out, only how to represent its result.
     Material provisions regarding segmentation can be found for instance in the Segmentation Rules
@@ -5489,7 +5489,7 @@ Palouse horses&lt;fn&gt;A Palouse horse is the same as
       authorities. It is advisable to register such authority prefixes with the XLIFF TC and publish
       their documentation.</para>
     <para>When Mergers need to perform the merge in a non-final state, when the presence of targets
-      cannot be guaranteed, they are free to create preliminary targets again following the <link linkend="contentmodificationwithouttarget">Processing        Requirements for Content Modification Without Target</link></para>
+      cannot be guaranteed, they are free to create preliminary targets again following the <link linkend="contentmodificationwithouttarget">Processing         Requirements for Content Modification Without Target</link></para>
   </section>
 
 </section>
@@ -8961,7 +8961,7 @@ else
     <section>
       <title>Plural</title>
 
-      <para><link linkend="biblio_icu_mf">[ICU          MessageFormat]</link> example: <programlisting format="linespecific">{file_count, plural,
+      <para><link linkend="biblio_icu_mf">[ICU           MessageFormat]</link> example: <programlisting format="linespecific">{file_count, plural,
        =0 {You deleted no file.}
        =1 {You deleted one file.}
     other {You deleted # files.}
@@ -9351,12 +9351,18 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
             <section id="provenance_value">
     <title>value</title>
     <para>Concrete data reflecting the actual modification .E.g. if this was a quality score it’s
-        the new score. If this was the entire target it’s the entire target</para>
-    <para>
-        <emphasis>Contains:</emphasis>
-    </para>
+        the new score. If this was the entire target it’s the entire target, including all inline elements.</para>
+   <para><emphasis>Contains:</emphasis></para>
     <simplelist type="vert">
-        <member>- TEXT</member>
+        <member>- Text</member>
+        <member>- Zero, one or more <link linkend="cp"><code>&lt;cp&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="ph"><code>&lt;ph&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="pc"><code>&lt;pc&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="sc"><code>&lt;sc&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="ec"><code>&lt;ec&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="mrk"><code>&lt;mrk&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="sm"><code>&lt;sm&gt;</code></link> elements</member>
+        <member>- Zero, one or more <link linkend="em"><code>&lt;em&gt;</code></link> elements</member>
     </simplelist>
     <para>
         <emphasis>Attributes:</emphasis>
@@ -9377,14 +9383,14 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
   <title>agent</title>
 
   <para>Identifies the system agent that performed a specific localization task, for example an MT
-    engine that automatically translated the content of a given <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+    engine that automatically translated the content of a given <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
   <para><emphasis>Used in:</emphasis>
-    <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+    <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9410,7 +9416,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         <section id="provenance_appliesTo">
   <title>appliesTo</title>
 
-  <para>Indicates the element or attribute to which the content of a <link linkend="change">      <code>&lt;change&gt;</code>    </link> applies.</para>
+  <para>Indicates the element or attribute to which the content of a <link linkend="change">       <code>&lt;change&gt;</code>     </link> applies.</para>
 
   <para><emphasis>Value description:</emphasis> Text. The name of an XLIFF Core element or attribute
     (for example <code>target</code>), or the QName-qualified name of an attribute from another
@@ -9418,7 +9424,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="provenance_value">      <code>&lt;value&gt;</code>    </link>. REQUIRED.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="provenance_value">       <code>&lt;value&gt;</code>     </link>. REQUIRED.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9443,13 +9449,13 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         <section id="intent">
   <title>intent</title>
 
-  <para>Rationale for a <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para>Rationale for a <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9479,13 +9485,13 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
   <title>organization</title>
 
   <para>Identifies the organization that has mandated or commissioned the localization task recorded
-    by a <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+    by a <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9511,13 +9517,13 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         <section id="person">
   <title>person</title>
 
-  <para>Identifies the person that performed a specific localization task recorded by a <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para>Identifies the person that performed a specific localization task recorded by a <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9555,13 +9561,13 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
   <title>tool</title>
 
   <para>Identifies the name of the localization tool used to create or modify the content described
-    by a <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+    by a <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para><emphasis>Value description:</emphasis> Text.</para>
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9588,7 +9594,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         <section id="timestamp">
   <title>timestamp</title>
 
-  <para>Indicates when the modification recorded by a <link linkend="change">      <code>&lt;change&gt;</code>    </link> was made.</para>
+  <para>Indicates when the modification recorded by a <link linkend="change">       <code>&lt;change&gt;</code>     </link> was made.</para>
 
   <para><emphasis>Value description:</emphasis> Date in <remark>[ISO 8601]</remark> format, including milliseconds. The recommended pattern
     is <code>YYYY-MM-DDThh:mm:ss.sssZ</code>, where <code>YYYY</code> is the year (4 digits), <code>
@@ -9599,7 +9605,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
 
   <para><emphasis>Default value:</emphasis> undefined</para>
 
-  <para><emphasis>Used in:</emphasis> <link linkend="change">      <code>&lt;change&gt;</code>    </link>.</para>
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
 
   <para>
     <emphasis>Example:</emphasis>
@@ -9626,7 +9632,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         <section id="usageUnit">
   <title>usageUnit</title>
 
-  <para>Describes the unit used to express the cost or size information recorded by a <link linkend="usage">      <code>&lt;usage&gt;</code>    </link> element.</para>
+  <para>Describes the unit used to express the cost or size information recorded by a <link linkend="usage">       <code>&lt;usage&gt;</code>     </link> element.</para>
 
   <para><emphasis>Value description:</emphasis> One of the following values: <code>word</code>,
       <code> character</code>, <code>token</code>, or a user-defined value composed of a prefix and
@@ -10293,7 +10299,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
 
         </listitem>
         <listitem id="XLIFFCatalog">
-            <para><link linkend="XMLCatalogs">[XML                    Catalog]</link> of XLIFF Defined XML Schemas,</para>
+            <para><link linkend="XMLCatalogs">[XML                     Catalog]</link> of XLIFF Defined XML Schemas,</para>
             <para><ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/csd01/schemas/catalog.xml">https://docs.oasis-open.org/xliff/xliff-core/v2.3/csd01/schemas/catalog.xml</ulink></para>
         </listitem>
 
@@ -10400,6 +10406,9 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
     <orderedlist inheritnum="ignore" continuation="restarts">
         <!-- Add new change track items to the bottom of the list -->
         <listitem>
+            <para>Added new <link linkend="core">Added new XML Schema for XLIFF Core</link>. </para>
+        </listitem>
+        <listitem>
             <para>Added new <link linkend="provenance_module">Provenance Module</link>. </para>
         </listitem>
         <listitem>
@@ -10412,7 +10421,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
         </listitem>
         <listitem>
             <para>Added new <link linkend="qualityScore">qualityScore</link> attribute to <link linkend="segment">&lt;segment&gt;</link>
-                and <link linkend="unit">                    &lt;unit&gt;</link>. </para>
+                and <link linkend="unit">                     &lt;unit&gt;</link>. </para>
         </listitem>
         <listitem>
             <para>Addded missing support for <link linkend="pgs_case">pgs:case</link> attribute in <link linkend="segment">&lt;segment&gt;</link>.</para>

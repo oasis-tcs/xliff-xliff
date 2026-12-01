@@ -8,12 +8,26 @@
 <section id="provenance_value">
     <title>value</title>
     <para>Concrete data reflecting the actual modification .E.g. if this was a quality score it’s
-        the new score. If this was the entire target it’s the entire target</para>
-    <para>
-        <emphasis>Contains:</emphasis>
-    </para>
+        the new score. If this was the entire target it’s the entire target, including all inline elements.</para>
+   <para><emphasis>Contains:</emphasis></para>
     <simplelist>
-        <member>- TEXT</member>
+        <member>- Text</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/cp.xml" targetptr="cp"
+                    ><code>&lt;cp&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/ph.xml" targetptr="ph"
+                    ><code>&lt;ph&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/pc.xml" targetptr="pc"
+                    ><code>&lt;pc&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/sc.xml" targetptr="sc"
+                    ><code>&lt;sc&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/ec.xml" targetptr="ec"
+                    ><code>&lt;ec&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/mrk.xml" targetptr="mrk"
+                    ><code>&lt;mrk&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/sm.xml" targetptr="sm"
+                    ><code>&lt;sm&gt;</code></olink> elements</member>
+        <member>- Zero, one or more <olink targetdoc="../inline/em.xml" targetptr="em"
+                    ><code>&lt;em&gt;</code></olink> elements</member>
     </simplelist>
     <para>
         <emphasis>Attributes:</emphasis>
