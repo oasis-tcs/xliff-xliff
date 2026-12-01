@@ -17,7 +17,7 @@
         <!-- Add new change track items to the bottom of the list -->
         <listitem>
             <para>Added new <olink targetdoc="../modules/provenance/xliff_core_2.3.xml"
-                    targetptr="core">Added new XML Schema for XLIFF Core</olink>. </para>
+                    targetptr="core">XML Schema for XLIFF Core</olink>. </para>
         </listitem>
         <listitem>
             <para>Added new <olink targetdoc="../modules/provenance/specification.xml"

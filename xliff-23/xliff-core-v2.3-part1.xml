@@ -6120,7 +6120,7 @@ Palouse horses&lt;fn&gt;A Palouse horse is the same as
     <orderedlist inheritnum="ignore" continuation="restarts">
         <!-- Add new change track items to the bottom of the list -->
         <listitem>
-            <para>Added new <link linkend="core">Added new XML Schema for XLIFF Core</link>. </para>
+            <para>Added new <link linkend="core">XML Schema for XLIFF Core</link>. </para>
         </listitem>
         <listitem>
             <para>Added new <remark>Provenance Module</remark>. </para>

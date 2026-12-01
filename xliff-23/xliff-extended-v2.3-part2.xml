@@ -9279,7 +9279,6 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
             <title>Tree Structure</title>
             <para>Legend:</para>
             <simplelist type="vert">
-                <member>1 = one</member>
                 <member>+ = one or more</member>
                 <member>? = zero or one</member>
             </simplelist>
@@ -10406,7 +10405,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
     <orderedlist inheritnum="ignore" continuation="restarts">
         <!-- Add new change track items to the bottom of the list -->
         <listitem>
-            <para>Added new <link linkend="core">Added new XML Schema for XLIFF Core</link>. </para>
+            <para>Added new <link linkend="core">XML Schema for XLIFF Core</link>. </para>
         </listitem>
         <listitem>
             <para>Added new <link linkend="provenance_module">Provenance Module</link>. </para>
