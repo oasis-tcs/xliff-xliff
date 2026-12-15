@@ -23,6 +23,7 @@
     <simplelist>
         <member>- <olink targetdoc="../../attributes/provenance/agent.xml" targetptr="agent">agent</olink>, OPTIONAL</member>
         <member>- <olink targetdoc="../../attributes/provenance/intent.xml" targetptr="intent">intent</olink>, OPTIONAL</member>
+        <member>- <olink targetdoc="../../attributes/provenance/tool.xml" targetptr="jobId">jobId</olink>, OPTIONAL</member>
         <member>- <olink targetdoc="../../attributes/provenance/organization.xml" targetptr="organization">organization</olink>, OPTIONAL</member>
         <member>- <olink targetdoc="../../attributes/provenance/person.xml" targetptr="person">person</olink>, OPTIONAL</member>
         <member>- <olink targetdoc="../../attributes/provenance/timestamp.xml" targetptr="timestamp">timestamp</olink>, REQUIRED</member>

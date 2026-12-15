@@ -86,7 +86,7 @@
       </editor>
     </authorgroup>
 
-    <pubdate>01 December 2026</pubdate>
+    <pubdate>15 December 2026</pubdate>
 
     <copyright>
       <year>2026</year>
@@ -119,7 +119,7 @@
       <para>When referencing this document, the following citation format should be used:</para>
       <para><emphasis role="strong">[XLIFF-2.3-part1]</emphasis></para>
       <para>XLIFF Version 2.3 Part 1:Core. Edited by Rodolfo M. Raya and Lucía Morado Vázquez
-        01 December 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html</ulink>.
+        15 December 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html</ulink>.
         Latest stage <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part1-core.html</ulink>.
       </para>
     </legalnotice>
@@ -5584,12 +5584,9 @@ Palouse horses&lt;fn&gt;A Palouse horse is the same as
   <section id="safetySecurity">
   <title>Safety, Security, and Data Protection Considerations</title>
 
-  <para><emphasis>&lt; Placeholder: this section is REQUIRED and MUST be the second to last
-    numbered section in the document, right before Conformance. It contains information about
-    safety, security, data protection, and privacy considerations. These can be divided up into
-    separate subsections as desired. This document SHOULD have at least a security and data
-    protection considerations section, and otherwise MUST have a blank section indicating
-    "None." &gt;</emphasis></para>
+  <para>XLIFF is an XML vocabulary and, as such, is subject to standard XML security considerations.
+    Implementers must ensure safe XML processing in their environments by controlling risks such as
+    entity expansion, remote data links, and other applicable threats.</para>
 </section>
 
   <section id="Conformance">

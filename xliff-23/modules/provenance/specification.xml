@@ -86,8 +86,9 @@
                 <olink targetdoc="../../attributes/provenance/appliesTo.xml"
                 targetptr="provenance_appliesTo">appliesTo</olink>, <olink
                 targetdoc="../../attributes/provenance/intent.xml" targetptr="intent"
-            >intent</olink>, <olink targetdoc="../../attributes/provenance/organization.xml"
-                targetptr="organization">organization</olink>, <olink
+            >intent</olink>, <olink targetdoc="../../attributes/provenance/jobId.xml"
+                targetptr="jobId">jobId</olink>, <olink targetdoc="../../attributes/provenance/organization.xml"
+                    targetptr="organization">organization</olink>, <olink
                 targetdoc="../../attributes/provenance/person.xml" targetptr="person"
             >person</olink>, <olink targetdoc="../../attributes/provenance/ref.xml"
                 targetptr="provenance_ref">ref</olink>, <olink
@@ -101,6 +102,8 @@
         <xi:include href="../../attributes/provenance/appliesTo.xml"
             xmlns:xi="http://www.w3.org/2001/XInclude"/>
         <xi:include href="../../attributes/provenance/intent.xml"
+            xmlns:xi="http://www.w3.org/2001/XInclude"/>
+        <xi:include href="../../attributes/provenance/jobId.xml"
             xmlns:xi="http://www.w3.org/2001/XInclude"/>
         <xi:include href="../../attributes/provenance/organization.xml"
             xmlns:xi="http://www.w3.org/2001/XInclude"/>
@@ -166,15 +169,13 @@
             2.x Core and the Provenance module. For completeness, XLIFF 1.2 is also provided as a
             legacy reference.</para>
         <informaltable>
-            <tgroup cols="5">
+            <tgroup cols="4">
                 <colspec colnum="1" colname="col1"/>
-                <colspec colnum="2" colname="col2"/>
-                <colspec colnum="3" colname="col3"/>
-                <colspec colnum="4" colname="col4"/>
-                <colspec colnum="5" colname="col5"/>
+                <colspec colnum="2" colname="col3"/>
+                <colspec colnum="3" colname="col4"/>
+                <colspec colnum="4" colname="col5"/>
                 <tbody>
                     <row>
-                        <entry/>
                         <entry/>
                         <entry>
                             <emphasis role="bold">XLIFF 1.2</emphasis>
@@ -189,11 +190,6 @@
                     <row>
                         <entry morerows="5">
                             <emphasis role="bold">What (content)</emphasis>
-                        </entry>
-                        <entry morerows="5">
-                            <para>is it?</para>
-                            <para>is being translated/localised?</para>
-                            <para>does it do?</para>
                         </entry>
                         <entry><ulink
                                 url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#original"
@@ -257,7 +253,6 @@
                         <entry>
                             <emphasis role="bold">Who (people/system)</emphasis>
                         </entry>
-                        <entry>is localising/ translating?</entry>
                         <entry>
                             <para><ulink
                                     url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#contact-name"
@@ -277,7 +272,6 @@
                         <entry>
                             <emphasis role="bold">Where (network)</emphasis>
                         </entry>
-                        <entry>is it localised [company/country]?</entry>
                         <entry>
                             <para><ulink
                                     url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#company-name"
@@ -296,11 +290,6 @@
                         <entry>
                             <emphasis role="bold">When (date)</emphasis>
                         </entry>
-                        <entry>
-                            <para>was the XLIFF document created?</para>
-                            <para>was the content extracted?</para>
-                            <para>was the translation made?</para>
-                        </entry>
                         <entry><ulink
                                 url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#date"
                                 >date</ulink></entry>
@@ -310,20 +299,17 @@
                     </row>
                     <row>
                         <entry>
-                            <emphasis role="bold">Why (motivation)?</emphasis>
+                            <emphasis role="bold">Why (motivation)</emphasis>
                         </entry>
-                        <entry>Is it being localised?</entry>
-                        <entry><ulink
-                                url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#job-id"
-                                >job-id</ulink></entry>
                         <entry/>
                         <entry/>
+                        <entry><olink targetdoc="../../attributes/provenance/intent.xml"
+                                targetptr="intent">intent</olink></entry>
                     </row>
                     <row>
-                        <entry morerows="2">
+                        <entry morerows="3">
                             <emphasis role="bold">How (function)</emphasis>
                         </entry>
-                        <entry>Is it localised [tool, process, auxiliary material]?</entry>
                         <entry>
                             <para><ulink
                                     url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#tool-id"
@@ -336,7 +322,14 @@
                                 targetptr="tool">tool</olink></entry>
                     </row>
                     <row>
-                        <entry>Is it being localised?</entry>
+                        <entry><ulink
+                                url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#job-id"
+                                >job-id</ulink></entry>
+                        <entry/>
+                        <entry><olink targetdoc="../../attributes/provenance/jobId.xml"
+                                targetptr="jobId">jobId</olink></entry>
+                    </row>
+                    <row>
                         <entry>
                             <para><ulink
                                     url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#state"
@@ -350,7 +343,6 @@
                         <entry/>
                     </row>
                     <row>
-                        <entry>how much has it cost?</entry>
                         <entry/>
                         <entry/>
                         <entry>

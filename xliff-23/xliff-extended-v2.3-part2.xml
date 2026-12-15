@@ -86,7 +86,7 @@
       </editor>
     </authorgroup>
 
-    <pubdate>01 December 2026</pubdate>
+    <pubdate>15 December 2026</pubdate>
 
     <copyright>
       <year>2026</year>
@@ -119,7 +119,7 @@
       <para>When referencing this document, the following citation format should be used:</para>
       <para><emphasis role="strong">[XLIFF-2.3-part2]</emphasis></para>
       <para>XLIFF Version 2.3 Part 2: Extended. Edited by Rodolfo M. Raya and Lucía Morado
-        Vázquez 01 December 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
+        Vázquez 15 December 2026. OASIS Committee Specification Draft 01. <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
         Latest stage <ulink url="https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html">https://docs.oasis-open.org/xliff/xliff-core/v2.3/xliff-v2.3-part2-extended.html</ulink>.
       </para>
     </legalnotice>
@@ -9325,6 +9325,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
     <simplelist type="vert">
         <member>- <link linkend="agent">agent</link>, OPTIONAL</member>
         <member>- <link linkend="intent">intent</link>, OPTIONAL</member>
+        <member>- <link linkend="jobId">jobId</link>, OPTIONAL</member>
         <member>- <link linkend="organization">organization</link>, OPTIONAL</member>
         <member>- <link linkend="person">person</link>, OPTIONAL</member>
         <member>- <link linkend="timestamp">timestamp</link>, REQUIRED</member>
@@ -9377,7 +9378,7 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
     <section>
         <title>Module Attributes</title>
         <para>The attributes defined in the Provenance module are: <link linkend="agent">agent</link>,
-                <link linkend="provenance_appliesTo">appliesTo</link>, <link linkend="intent">intent</link>, <link linkend="organization">organization</link>, <link linkend="person">person</link>, <link linkend="provenance_ref">ref</link>, <link linkend="timestamp">timestamp</link>, <link linkend="tool">tool</link>, and <link linkend="usageUnit">usageUnit</link>.</para>
+                <link linkend="provenance_appliesTo">appliesTo</link>, <link linkend="intent">intent</link>, <link linkend="jobId">jobId</link>, <link linkend="organization">organization</link>, <link linkend="person">person</link>, <link linkend="provenance_ref">ref</link>, <link linkend="timestamp">timestamp</link>, <link linkend="tool">tool</link>, and <link linkend="usageUnit">usageUnit</link>.</para>
         <section id="agent">
   <title>agent</title>
 
@@ -9476,6 +9477,39 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
       download.&lt;/source&gt;
     &lt;target&gt;O seu certificado anual de impostos xa está dispoñible 
       para descargar.&lt;/target&gt;
+  &lt;/segment&gt;
+&lt;/unit&gt;
+</programlisting>
+</section>
+        <section id="jobId">
+  <title>jobId</title>
+
+  <para>Identifies the job or process used to generate a <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
+
+  <para><emphasis>Value description:</emphasis> Text.</para>
+
+  <para><emphasis>Default value:</emphasis> undefined</para>
+
+  <para><emphasis>Used in:</emphasis> <link linkend="change">       <code>&lt;change&gt;</code>     </link>.</para>
+
+  <para>
+    <emphasis>Example:</emphasis>
+  </para>
+
+  <programlisting format="linespecific">
+&lt;unit id="1"&gt;
+  &lt;pvn:provenance&gt;
+    &lt;pvn:change person="Anxela Loureiro" <emphasis role="bold">jobId="235d-asf7-m6x"</emphasis> 
+      appliesTo="target"&gt;
+      &lt;pvn:value&gt;O seu certificado anual de impostos está 
+                      dispoñible para descarga.&lt;/pvn:value&gt;
+    &lt;/pvn:change&gt;
+  &lt;/pvn:provenance&gt;
+  &lt;segment id="s1"&gt;
+    &lt;source&gt;Your annual tax certificate is now available for 
+      download.&lt;/source&gt;
+    &lt;target&gt;O seu certificado anual de impostos está dispoñible 
+      para descarga.&lt;/target&gt;
   &lt;/segment&gt;
 &lt;/unit&gt;
 </programlisting>
@@ -9721,15 +9755,13 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
             2.x Core and the Provenance module. For completeness, XLIFF 1.2 is also provided as a
             legacy reference.</para>
         <informaltable>
-            <tgroup cols="5">
+            <tgroup cols="4">
                 <colspec colnum="1" colname="col1"/>
-                <colspec colnum="2" colname="col2"/>
-                <colspec colnum="3" colname="col3"/>
-                <colspec colnum="4" colname="col4"/>
-                <colspec colnum="5" colname="col5"/>
+                <colspec colnum="2" colname="col3"/>
+                <colspec colnum="3" colname="col4"/>
+                <colspec colnum="4" colname="col5"/>
                 <tbody>
                     <row>
-                        <entry/>
                         <entry/>
                         <entry>
                             <emphasis role="bold">XLIFF 1.2</emphasis>
@@ -9744,11 +9776,6 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                     <row>
                         <entry morerows="5">
                             <emphasis role="bold">What (content)</emphasis>
-                        </entry>
-                        <entry morerows="5">
-                            <para>is it?</para>
-                            <para>is being translated/localised?</para>
-                            <para>does it do?</para>
                         </entry>
                         <entry><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#original">original</ulink></entry>
                         <entry><link linkend="original">original</link></entry>
@@ -9789,7 +9816,6 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                         <entry>
                             <emphasis role="bold">Who (people/system)</emphasis>
                         </entry>
-                        <entry>is localising/ translating?</entry>
                         <entry>
                             <para><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#contact-name">contact-name</ulink>, <ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#contact-email">contact-email</ulink></para>
                         </entry>
@@ -9802,7 +9828,6 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                         <entry>
                             <emphasis role="bold">Where (network)</emphasis>
                         </entry>
-                        <entry>is it localised [company/country]?</entry>
                         <entry>
                             <para><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#company-name">company-name</ulink>, <ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#target-language">target-language</ulink>, <ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#contact-phone">contact-phone</ulink></para>
                         </entry>
@@ -9813,29 +9838,22 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                         <entry>
                             <emphasis role="bold">When (date)</emphasis>
                         </entry>
-                        <entry>
-                            <para>was the XLIFF document created?</para>
-                            <para>was the content extracted?</para>
-                            <para>was the translation made?</para>
-                        </entry>
                         <entry><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#date">date</ulink></entry>
                         <entry/>
                         <entry><link linkend="timestamp">timestamp</link></entry>
                     </row>
                     <row>
                         <entry>
-                            <emphasis role="bold">Why (motivation)?</emphasis>
+                            <emphasis role="bold">Why (motivation)</emphasis>
                         </entry>
-                        <entry>Is it being localised?</entry>
-                        <entry><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#job-id">job-id</ulink></entry>
                         <entry/>
                         <entry/>
+                        <entry><link linkend="intent">intent</link></entry>
                     </row>
                     <row>
-                        <entry morerows="2">
+                        <entry morerows="3">
                             <emphasis role="bold">How (function)</emphasis>
                         </entry>
-                        <entry>Is it localised [tool, process, auxiliary material]?</entry>
                         <entry>
                             <para><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#tool-id">tool-id</ulink>, <ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#tool-name">tool-name</ulink></para>
                         </entry>
@@ -9843,7 +9861,11 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                         <entry><link linkend="tool">tool</link></entry>
                     </row>
                     <row>
-                        <entry>Is it being localised?</entry>
+                        <entry><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#job-id">job-id</ulink></entry>
+                        <entry/>
+                        <entry><link linkend="jobId">jobId</link></entry>
+                    </row>
+                    <row>
                         <entry>
                             <para><ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#state">state</ulink>, <ulink url="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html#state-qualifier">state-qualifier</ulink></para>
                         </entry>
@@ -9851,7 +9873,6 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
                         <entry/>
                     </row>
                     <row>
-                        <entry>how much has it cost?</entry>
                         <entry/>
                         <entry/>
                         <entry>
@@ -9869,12 +9890,9 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
   <section id="safetySecurity">
   <title>Safety, Security, and Data Protection Considerations</title>
 
-  <para><emphasis>&lt; Placeholder: this section is REQUIRED and MUST be the second to last
-    numbered section in the document, right before Conformance. It contains information about
-    safety, security, data protection, and privacy considerations. These can be divided up into
-    separate subsections as desired. This document SHOULD have at least a security and data
-    protection considerations section, and otherwise MUST have a blank section indicating
-    "None." &gt;</emphasis></para>
+  <para>XLIFF is an XML vocabulary and, as such, is subject to standard XML security considerations.
+    Implementers must ensure safe XML processing in their environments by controlling risks such as
+    entity expansion, remote data links, and other applicable threats.</para>
 </section>
 
   <section id="Conformance">

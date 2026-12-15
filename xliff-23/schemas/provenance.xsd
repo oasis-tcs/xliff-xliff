@@ -43,6 +43,7 @@
       </xs:sequence>
       <xs:attribute name="agent" use="optional" />
       <xs:attribute name="intent" use="optional" />
+      <xs:attribute name="jobId" use="optional" />
       <xs:attribute name="organization" use="optional" />
       <xs:attribute name="person" use="optional" />
       <xs:attribute name="timestamp" use="required" type="xs:dateTime" />
