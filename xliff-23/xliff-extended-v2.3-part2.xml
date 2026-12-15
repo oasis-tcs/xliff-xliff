@@ -9378,7 +9378,8 @@ unit <emphasis role="bold">#g_msgid_plural_gender</emphasis> <emphasis>@switch(p
     <section>
         <title>Module Attributes</title>
         <para>The attributes defined in the Provenance module are: <link linkend="agent">agent</link>,
-                <link linkend="provenance_appliesTo">appliesTo</link>, <link linkend="intent">intent</link>, <link linkend="jobId">jobId</link>, <link linkend="organization">organization</link>, <link linkend="person">person</link>, <link linkend="provenance_ref">ref</link>, <link linkend="timestamp">timestamp</link>, <link linkend="tool">tool</link>, and <link linkend="usageUnit">usageUnit</link>.</para>
+                <link linkend="provenance_appliesTo">appliesTo</link>, <link linkend="intent">intent</link>, <link linkend="jobId">jobId</link>, <link linkend="organization">organization</link>, <link linkend="person">person</link>, <link linkend="provenance_ref">ref</link>, <link linkend="timestamp">timestamp</link>, <link linkend="tool">tool</link>, and
+                <link linkend="usageUnit">usageUnit</link>.</para>
         <section id="agent">
   <title>agent</title>
 

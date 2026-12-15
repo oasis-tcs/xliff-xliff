@@ -87,15 +87,15 @@
                 targetptr="provenance_appliesTo">appliesTo</olink>, <olink
                 targetdoc="../../attributes/provenance/intent.xml" targetptr="intent"
             >intent</olink>, <olink targetdoc="../../attributes/provenance/jobId.xml"
-                targetptr="jobId">jobId</olink>, <olink targetdoc="../../attributes/provenance/organization.xml"
-                    targetptr="organization">organization</olink>, <olink
-                targetdoc="../../attributes/provenance/person.xml" targetptr="person"
-            >person</olink>, <olink targetdoc="../../attributes/provenance/ref.xml"
-                targetptr="provenance_ref">ref</olink>, <olink
-                targetdoc="../../attributes/provenance/timestamp.xml" targetptr="timestamp"
-                >timestamp</olink>, <olink targetdoc="../../attributes/provenance/tool.xml"
-                targetptr="tool">tool</olink>, and <olink
-                targetdoc="../../attributes/provenance/usageUnit.xml" targetptr="usageUnit"
+                targetptr="jobId">jobId</olink>, <olink
+                targetdoc="../../attributes/provenance/organization.xml" targetptr="organization"
+                >organization</olink>, <olink targetdoc="../../attributes/provenance/person.xml"
+                targetptr="person">person</olink>, <olink
+                targetdoc="../../attributes/provenance/ref.xml" targetptr="provenance_ref"
+                >ref</olink>, <olink targetdoc="../../attributes/provenance/timestamp.xml"
+                targetptr="timestamp">timestamp</olink>, <olink
+                targetdoc="../../attributes/provenance/tool.xml" targetptr="tool">tool</olink>, and
+                <olink targetdoc="../../attributes/provenance/usageUnit.xml" targetptr="usageUnit"
                 >usageUnit</olink>.</para>
         <xi:include href="../../attributes/provenance/agent.xml"
             xmlns:xi="http://www.w3.org/2001/XInclude"/>
